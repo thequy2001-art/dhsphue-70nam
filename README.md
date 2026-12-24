@@ -7,11 +7,11 @@ Widget iPhone cho cựu sinh viên: đếm ngày đến Tết Đinh Mùi, sau T�
 ## Cách cài trên iPhone
 
 1. Cài ứng dụng miễn phí [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) từ App Store.
-2. Tải tệp [`Xuan2027-70nam.scriptable`](widget/Xuan2027-70nam.scriptable), mở trong ứng dụng Tệp, bấm **Chia sẻ** rồi chọn **Scriptable**.
+2. Tải tệp [`Xuan2027-70nam.scriptable`](widget/Xuan2027-70nam.scriptable), rồi chạm vào tệp trong **Bản tải về** của Safari để mở bằng Scriptable.
 3. Nhấn giữ màn hình chính, chọn **Sửa**, **Thêm tiện ích**, tìm **Scriptable**, chọn cỡ.
 4. Nhấn giữ widget, chọn **Sửa tiện ích**, ở mục **Script** chọn **Xuan2027-70nam**.
 
-Không thấy Scriptable khi chia sẻ: lưu tệp [`Xuan2027-70nam.js`](widget/Xuan2027-70nam.js) vào thư mục **Scriptable** trong iCloud Drive.
+Không mở được bằng Scriptable: lưu tệp [`Xuan2027-70nam.js`](widget/Xuan2027-70nam.js) vào thư mục **Scriptable** trong iCloud Drive.
 
 ## Trong kho có gì
 

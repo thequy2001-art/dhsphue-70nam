@@ -62,6 +62,10 @@ function taoWidget(co, ngay) {
   w.setPadding(0, 0, 0, 0)
   w.backgroundImage = ve(co, ngay)
   w.url = LIEN_KET
+  // Giãn nội dung hết khung để ảnh nền phủ kín widget
+  const hang = w.addStack()
+  hang.addSpacer()
+  w.addSpacer()
   // Cập nhật sau nửa đêm giờ Việt Nam
   w.refreshAfterDate = new Date((homNay() + 1) * 864e5 - 7 * 36e5 + 6e4)
   return w
@@ -77,9 +81,8 @@ if (config.runsInWidget) {
   ;["Nhỏ", "Vừa", "Lớn", "Vừa, sau Tết"].forEach(t => h.addAction(t))
   h.addCancelAction("Đóng")
   const i = await h.presentSheet()
-  if (i == 0) await taoWidget("S", homNay()).presentSmall()
-  if (i == 1) await taoWidget("M", homNay()).presentMedium()
-  if (i == 2) await taoWidget("L", homNay()).presentLarge()
-  if (i == 3) await taoWidget("M", so(HET_TET)).presentMedium()
+  // Hiện thẳng ảnh, vì khung xem thử widget của Scriptable có thể bị cắt
+  const xem = [["S", homNay()], ["M", homNay()], ["L", homNay()], ["M", so(HET_TET)]][i]
+  if (xem) await QuickLook.present(ve(...xem))
 }
 Script.complete()
