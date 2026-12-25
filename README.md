@@ -34,4 +34,6 @@ Sửa `TET`, `HET_TET`, `LE` ở đầu `widget/Xuan2027-70nam.js`, làm tương
 
 ## Bản quyền
 
-Logo và hình ảnh Trường thuộc Trường Đại học Sư phạm, Đại học Huế. Phông Be Vietnam Pro và Playfair Display dùng theo giấy phép SIL Open Font License.
+- **Mã nguồn** (HTML, CSS, JavaScript): giấy phép [MIT](LICENSE).
+- **Logo, tên và hình ảnh** của Trường Đại học Sư phạm, Đại học Huế, cùng các hình trang trí (chú dê, cành mai, chữ "Xuân Đinh Mùi 2027"): **không** thuộc giấy phép MIT, kể cả phần hình được nhúng trong tệp ở thư mục `widget/`. Không dùng lại khi chưa được chủ sở hữu cho phép.
+- **Phông chữ** Be Vietnam Pro và Playfair Display: giấy phép SIL Open Font License, xem [`font/OFL-BeVietnamPro.txt`](font/OFL-BeVietnamPro.txt) và [`font/OFL-PlayfairDisplay.txt`](font/OFL-PlayfairDisplay.txt).
