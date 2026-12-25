@@ -20,12 +20,12 @@ h2{font:700 27px/1.3 Play,Georgia,serif;font-feature-settings:"lnum";margin:46px
 .the{container-type:inline-size;border-radius:7.5% / 15.8%;overflow:hidden;box-shadow:0 12px 30px #0A4A9C40}
 .x{--u:calc(100cqw/344);position:relative;height:calc(164*var(--u));overflow:hidden;color:#fff;background:radial-gradient(circle at 12% 12%,#2FA0EC,#0F6CC4 42%,#0A4A9C)}
 .x>*{position:absolute}.x .bg{inset:0;background:url(anh/thang.webp) 75% 45%/cover;mix-blend-mode:soft-light;opacity:.5}
-.x .lo{left:calc(16*var(--u));top:calc(12*var(--u));width:calc(48*var(--u));border-radius:50%;background:#fff;padding:calc(1.5*var(--u))}
+.x .lo{left:calc(16*var(--u));top:calc(12*var(--u));width:calc(48*var(--u));border-radius:50%}
 .x .mai{right:0;top:0;width:calc(150*var(--u));filter:saturate(1.25) brightness(1.06)}.x .de{width:auto;left:calc(14*var(--u));bottom:calc(9*var(--u));height:calc(92*var(--u))}
 .x .chu{left:calc(96*var(--u));top:calc(10*var(--u));width:calc(116*var(--u));filter:drop-shadow(0 2px 2px #052B6199)}
 .x .so{right:calc(20*var(--u));top:calc(78*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));font:600 calc(13*var(--u))/1.3 BVP}.x .so b{font:700 calc(44*var(--u))/1 Play;font-feature-settings:"lnum"}
 .x .kh{left:calc(92*var(--u));right:calc(14*var(--u));bottom:calc(11*var(--u));text-align:center;font:600 calc(11.4*var(--u))/1.3 BVP;color:#FFE79A;white-space:nowrap}
-.y{color:#0E438A;background:linear-gradient(120deg,#fff 45%,#CBE8FA)}.y .lo7{left:calc(50*var(--u));top:calc(22*var(--u));width:calc(150*var(--u));mix-blend-mode:multiply}
+.x .ng{display:block;text-align:center;font-size:.86em;white-space:nowrap}.x .ng i{display:block;font:700 1.85em/1.25 Play;font-feature-settings:"lnum";color:#FFE28A}.x .so:has(.ng){right:calc(10*var(--u));width:calc(124*var(--u));justify-content:center}.y .so:has(.ng){left:auto}.y{color:#0E438A;background:linear-gradient(120deg,#fff 45%,#CBE8FA)}.y .lo7{left:calc(50*var(--u));top:calc(22*var(--u));width:calc(150*var(--u));mix-blend-mode:multiply}
 .y .so{left:calc(218*var(--u));right:auto;top:calc(24*var(--u));display:block}.y .kh{left:0;right:0;bottom:calc(15*var(--u));font-size:calc(13*var(--u));color:#0E438A}
 .n{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:15px;border-radius:14px;background:#0F5FB3;color:#fff}.n.v{background:#FFD02E;color:#0A2F6B}.n.p{background:#fff;color:#0F5FB3;border:2px solid #0F5FB3;width:100%;font-family:inherit;cursor:pointer}
 .n:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #E5342B;outline-offset:3px}a{color:#0F5FB3}
@@ -89,8 +89,8 @@ footer{background:#0A3576;color:#fff;text-align:center;padding:28px 18px;font-si
 <script>
 const D=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,TET=D(2027,2,6),HET=D(2027,2,9),LE=D(2027,4,17),KH='<div class="kh">Tự hào truyền thống - Kiến tạo tương lai</div>';
 let cu;function ve(){const n=Math.floor((Date.now()+252e5)/864e5);if(n===cu)return;cu=n;const x=document.getElementById("x");
-if(n<HET){const s=TET-n;x.className="x";x.innerHTML='<div class="bg"></div><img class="mai" src="anh/mai2.webp" alt=""><img class="de" src="anh/de.webp" alt=""><img class="lo" src="anh/logohd.webp" alt="Logo Trường Đại học Sư phạm Huế"><img class="chu" src="anh/chuvang.webp" alt="Xuân Đinh Mùi 2027"><div class="so">'+(s>0?"<b>"+s+"</b><span>ngày<br>đến Tết</span>":"<span>Chúc mừng<br>năm mới</span>")+"</div>"+KH}
-else{const s=LE-n;x.className="x y";x.innerHTML='<img class="lo7" src="anh/logo70.webp" alt="Logo 70 năm"><div class="so">'+(s>0?"<b>"+s+"</b><br>ngày đến lễ<br>17/4/2027":s===0?"Hôm nay<br>Lễ kỷ niệm<br>9 giờ":"1957 - 2027<br>Tự hào 70 năm")+"</div>"+KH}}
+if(n<HET){const s=TET-n;x.className="x";x.innerHTML='<div class="bg"></div><img class="mai" src="anh/mai2.webp" alt=""><img class="de" src="anh/de.webp" alt=""><img class="lo" src="anh/logohd.webp" alt="Logo Trường Đại học Sư phạm Huế"><img class="chu" src="anh/chuvang.webp" alt="Xuân Đinh Mùi 2027"><div class="so">'+(s>1?"<b>"+s+"</b><span>ngày<br>đến Tết</span>":"<span class=ng><i>"+(s===1?"29 Tết":"Mồng "+(1-s)+" Tết")+"</i>"+["Đêm giao thừa","An khang - Thịnh vượng","Vạn sự như ý","Sức khoẻ - Bình an"][1-s]+"</span>")+"</div>"+KH}
+else{const s=LE-n;x.className="x y";x.innerHTML='<img class="lo7" src="anh/logo70.webp" alt="Logo 70 năm"><div class="so">'+(s>0?"<b>"+s+"</b><br>ngày đến lễ<br>17/4/2027":s===0?"<span class=ng><i style='color:#C8201A;font-size:1.3em'>70 năm<br>một mái trường</i>Lễ kỷ niệm, 9 giờ</span>":"1957 - 2027<br>Tự hào 70 năm")+"</div>"+KH}}
 ve();setInterval(ve,6e4);
 const url=new URL("widget/Xuan2027-70nam.js",location.href.split("#")[0]).href;
 const ma=`const t = await new Request("${url}").loadString()
