@@ -6,12 +6,19 @@ Widget iPhone cho cựu sinh viên: đếm ngày đến Tết Đinh Mùi, sau T�
 
 ## Cách cài trên iPhone
 
-1. Cài ứng dụng miễn phí [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) từ App Store.
-2. Tải tệp [`Xuan2027-70nam.scriptable`](widget/Xuan2027-70nam.scriptable), rồi chạm vào tệp trong **Bản tải về** của Safari để mở bằng Scriptable.
-3. Nhấn giữ màn hình chính, chọn **Sửa**, **Thêm tiện ích**, tìm **Scriptable**, chọn cỡ.
-4. Nhấn giữ widget, chọn **Sửa tiện ích**, ở mục **Script** chọn **Xuan2027-70nam**.
+**Phần 1: Cài Scriptable.** Cài ứng dụng miễn phí [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) và mở một lần.
 
-Không mở được bằng Scriptable: lưu tệp [`Xuan2027-70nam.js`](widget/Xuan2027-70nam.js) vào thư mục **Scriptable** trong iCloud Drive.
+**Phần 2: Tải widget.** Mở [trang hướng dẫn](https://thequy2001-art.github.io/dhsphue-70nam/) bằng Safari, bấm **Tải widget**, rồi chạm vào tệp trong **Bản tải về** để mở bằng Scriptable.
+
+**Phần 3: Đưa ra màn hình chính.** Nhấn giữ màn hình, chọn **Sửa**, **Thêm tiện ích**, tìm **Scriptable** và chọn cỡ. Nhấn giữ widget, chọn **Sửa tiện ích**, ở dòng **Script** chọn **Xuan2027-70nam**.
+
+Cách cập nhật và xử lý trục trặc có trên trang hướng dẫn.
+
+## Liên hệ
+
+Trường Đại học Sư phạm, Đại học Huế
+- Trang web: https://dhsphue.edu.vn
+- Điện thoại: 02343.824243
 
 ## Trong kho có gì
 
