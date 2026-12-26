@@ -28,7 +28,7 @@ Trường Đại học Sư phạm, Đại học Huế
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `index.html` | Trang hướng dẫn cài, lịch sự kiện và đăng ký gặp mặt |
+| `index.html` | Trang giới thiệu, hướng dẫn cài, lịch sự kiện và đăng ký gặp mặt |
 | `app/` | Ứng dụng toàn màn hình |
 | `huong-dan/` | Ảnh hướng dẫn từng bước |
 | `widget/` | Tệp cài widget (hai định dạng, cùng nội dung) |

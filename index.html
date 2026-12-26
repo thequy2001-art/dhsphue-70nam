@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xuân 2027 và 70 năm Trường Đại học Sư phạm, Đại học Huế</title>
 <meta name="description" content="Cài ứng dụng và widget đếm ngược Tết Đinh Mùi và lễ kỷ niệm 70 năm, dành cho cựu sinh viên.">
-<meta name="theme-color" content="#0F6CC4"><link rel="icon" href="anh/icon.png"><link rel="apple-touch-icon" href="anh/icon.png">
+<meta name="theme-color" content="#0F6CC4"><link rel="icon" href="anh/icon70-180.png"><link rel="apple-touch-icon" href="anh/icon70-180.png">
 <style>
 @font-face{font-family:BVP;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(font/be-vietnam-pro-latin-400-normal.woff2)}
 @font-face{font-family:BVP;font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(font/be-vietnam-pro-latin-600-normal.woff2)}
@@ -12,6 +12,8 @@
 @font-face{font-family:BVP;font-weight:600;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0309,U+0323,U+1EA0-1EF9;src:url(font/be-vietnam-pro-vietnamese-600-normal.woff2)}
 @font-face{font-family:BVP;font-weight:800;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0309,U+0323,U+1EA0-1EF9;src:url(font/be-vietnam-pro-vietnamese-800-normal.woff2)}
 @font-face{font-family:Play;font-weight:700;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0309,U+0323,U+1EA0-1EF9;src:url(font/playfair-display-vietnamese-700-normal.woff2)}
+@font-face{font-family:Charm;font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(font/charm-latin-700-normal.woff2)}
+@font-face{font-family:Charm;font-weight:700;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0309,U+0323,U+1EA0-1EF9;src:url(font/charm-vietnamese-700-normal.woff2)}
 *{box-sizing:border-box}img{height:auto}html{scroll-behavior:smooth}body{margin:0;font:400 17px/1.6 BVP,system-ui,sans-serif;color:#12366F;background:#F3F9FD}
 main{max-width:620px;margin:0 auto;padding:24px 18px 40px}h1,h2,h3,p,ol{margin:0}
 .t{text-align:center;font-weight:600;font-size:15px;line-height:1.5;margin-bottom:16px}
@@ -19,7 +21,13 @@ h1,h2{font-feature-settings:"lnum"}h1{font:700 32px/1.25 Play,Georgia,serif;text
 h2{font:700 27px/1.3 Play,Georgia,serif;font-feature-settings:"lnum";margin:46px 0 14px}h3{font-size:17px;font-weight:800;margin:26px 0 6px}
 .the{container-type:inline-size;border-radius:7.5% / 15.8%;overflow:hidden;box-shadow:0 12px 30px #0A4A9C40}
 .x{position:relative;aspect-ratio:344/164;overflow:hidden}.x>*{position:absolute}.x .nen{inset:0;width:100%;height:100%}.x b{transform:translate(-50%,-50%);font:700 12.6cqw/1 Play;font-feature-settings:"lnum";padding:0 .04em .06em;background:linear-gradient(165deg,#D79A22 5%,#FFF3B8 32%,#F3C446 52%,#FFFBE0 68%,#E0A52A 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.x b.y{font-size:14.8cqw;background-image:linear-gradient(165deg,#0A3576,#1C86DB 45%,#0E438A 75%)}
-.vuot{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 14px;-webkit-overflow-scrolling:touch}.vuot img{flex:none;width:min(74vw,300px);border-radius:18px;scroll-snap-align:center;display:block}.vuot:focus-visible{outline:3px solid #E5342B;outline-offset:-3px}
+.b li img{display:block;width:100%;border-radius:20px;margin-top:14px}.b.hinh{gap:34px}.b.hinh li h4{margin:0;font-size:18px;font-weight:800;line-height:1.5;padding-top:1px}.b.hinh li p{margin:0}
+@media(max-width:560px){.b.hinh li img{width:calc(100% + 50px);margin-left:-50px}}
+.ba{position:relative;aspect-ratio:1/.92;margin:26px 0 6px;container-type:inline-size}.m1{position:absolute;overflow:hidden;border:1.6cqw solid #0b1a33;background:#0F6CC4;border-radius:7.4cqw;box-shadow:0 12px 30px #0A357666}.m1 img{display:block;width:100%}.m1:nth-child(1){left:0;top:13%;width:36%;transform:rotate(-5deg)}.m1:nth-child(2){right:0;top:13%;width:36%;transform:rotate(5deg)}.m1:nth-child(3){left:29%;top:0;width:42%;z-index:2}
+.so1{position:absolute;inset:0;container-type:inline-size}.so1 b{position:absolute;transform:translate(-50%,-50%);font-family:Play,Georgia,serif;font-weight:700;line-height:1;font-feature-settings:"lnum","tnum";color:#fff}.so1 b:first-child{padding:0 .05em .06em;background:linear-gradient(165deg,#D79A22 5%,#FFF3B8 32%,#F3C446 52%,#FFFBE0 68%,#D99C22 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.so1.y b{color:#0E438A}.so1.y b:first-child{background-image:linear-gradient(165deg,#0A3576,#1C86DB 45%,#0E438A 75%);color:transparent}
+.lx{margin-top:44px;border-radius:26px;padding:30px 20px 26px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#F0483A,#C21818 60%,#9E0F12)}.lx h2{margin:0;font:700 40px/1.2 Charm,Play,serif;color:#FFE79A}.lx p{margin:10px auto 0;max-width:430px;text-wrap:pretty}.lx .n{margin-top:22px}.bb{display:flex;justify-content:center;gap:14px;margin:30px 0 6px}.bb span{position:relative;width:88px;height:132px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#FF5B47,#D01B1B);box-shadow:0 10px 20px #5b060688,inset 0 0 0 1.5px #FFD97A;animation:lac 2.8s ease-in-out infinite}.bb span:nth-child(2){margin-top:-12px;animation-delay:.3s}.bb span:nth-child(3){animation-delay:.6s}.bb span::before{content:"";position:absolute;left:-12%;right:-12%;top:-32px;height:74px;border-radius:0 0 50% 50%;background:linear-gradient(#EE3A2C,#CF2019);box-shadow:0 2px 0 #FFD97A,0 5px 8px #0004}.bb i{position:absolute;left:50%;top:26px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8,#F0BE3C 60%,#B97F16);display:grid;place-items:center;font:700 11px Play,serif;color:#A31212}.bb img{position:absolute;left:50%;bottom:8px;height:56px;width:auto;transform:translateX(-50%)}
+@keyframes lac{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}95%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.nha{margin-top:18px;padding:20px 16px 18px;border-radius:30px;background:linear-gradient(160deg,#6FB6E8,#2B6CB0 60%,#1D4B86)}.bt{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;text-align:center;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}.bt u{display:block;width:54px;height:54px;border-radius:14px;margin:0 auto 6px;overflow:hidden;text-decoration:none}.bt u img{width:100%;display:block}
 .n{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:15px;border-radius:14px;background:#0F5FB3;color:#fff}.n.v{background:#FFD02E;color:#0A2F6B}.n.p{background:#fff;color:#0F5FB3;border:2px solid #0F5FB3;width:100%;font-family:inherit;cursor:pointer}
 .n:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #E5342B;outline-offset:3px}a{color:#0F5FB3}
 .cta{display:grid;gap:12px;margin-top:22px}.b{padding:0;list-style:none;counter-reset:b;display:grid;gap:18px}.b li{counter-increment:b;padding-left:50px;position:relative}.b li::before{content:counter(b);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#0F5FB3;color:#fff;font-weight:800;display:grid;place-items:center}
@@ -31,55 +39,51 @@ pre{margin:12px 0;padding:14px;background:#0A2F6B;color:#E8F3FF;border-radius:12
 footer{background:#0A3576;color:#fff;text-align:center;padding:28px 18px;font-size:15px}footer a{color:#fff}
 </style></head><body><main>
 <p class="t">ĐẠI HỌC HUẾ<br>TRƯỜNG ĐẠI HỌC SƯ PHẠM</p>
-<div class="the"><div class="x" id="x"></div></div>
-<h1>Mang Trường lên <span style="white-space:nowrap">màn hình</span> iPhone của bạn</h1>
-<p class="lead">Đếm ngày đến Tết Đinh Mùi, rồi tự chuyển sang đếm ngược lễ kỷ niệm 70 năm thành lập Trường ngày 17/4/2027.</p>
+<h1>Mang Trường lên <span style="white-space:nowrap">màn hình</span> điện thoại của bạn</h1>
+<p class="lead">Đếm ngày đến Tết Đinh Mùi, mở bao lì xì sáng mồng 1, rồi cùng đếm ngược đến lễ kỷ niệm 70 năm thành lập Trường ngày 17/4/2027.</p>
+<div class="ba" id="ba"></div>
 <div class="cta"><a class="n" href="app/">Mở ứng dụng 70 năm</a><a class="n p" href="#cai">Cài widget cho iPhone</a><a class="n v" href="https://forms.gle/axEofDPmXLq5qziBA" target="_blank" rel="noopener">Đăng ký gặp mặt cựu sinh viên</a></div>
 
+<section class="lx" id="lx"><h2>Lì xì đầu năm</h2>
+<p>Sáng mồng 1 Tết (6/2/2027), mở ứng dụng và chọn một bao. Người may mắn nhận lì xì 10.000đ, 20.000đ hoặc 50.000đ. Ai chưa trúng vẫn có một lời chúc dễ thương.</p>
+<div class="bb" aria-hidden="true"><span><i>Xuân</i><img src="anh/de.webp" alt=""></span><span><i>Xuân</i><img src="anh/de.webp" alt=""></span><span><i>Xuân</i><img src="anh/de.webp" alt=""></span></div>
+<p style="font-size:15px">Mỗi máy mở một bao. Số bao có hạn.</p><a class="n v" href="#cai-app">Cài ứng dụng để đón lì xì</a></section>
+
+<h2>Widget trên màn hình chính</h2>
+<p>Nhìn là thấy còn bao nhiêu ngày. Chạm vào là mở ứng dụng.</p>
+<div class="nha"><div class="the"><div class="x" id="x"></div></div><div class="bt" aria-hidden="true"><div><u><img src="anh/icon70-180.png" alt=""></u>ĐHSP Huế 70</div><div><u style="background:#E5534B"></u>Lịch</div><div><u style="background:#3FAE6A"></u>Bản đồ</div><div><u style="background:#E9C646"></u>Ghi chú</div></div></div>
+
 <h2 id="cai-app">Cài ứng dụng toàn màn hình</h2>
-<p>Xem đếm ngược từng giây, hẹn về thăm Trường và mở lì xì mồng 1 Tết. Dùng được trên cả iPhone và Android.</p>
-<ol class="b" style="margin-top:18px">
-<li>Mở <a href="app/">ứng dụng 70 năm</a> bằng <b>Safari</b> trên iPhone, hoặc <b>Chrome</b> trên Android.</li>
-<li>iPhone: chạm <b>Chia sẻ</b>, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>. Android: chạm dấu ba chấm, chọn <b>Thêm vào màn hình chính</b>.</li>
-<li>Mở từ biểu tượng <b>ĐHSP Huế 70</b> trên màn hình chính.</li>
-</ol>
-<p class="nh">Ảnh từng bước trên iPhone, vuốt ngang để xem.</p>
-<div class="vuot" tabindex="0" role="group" aria-label="Ảnh hướng dẫn cài ứng dụng"><img src="huong-dan/app-1.webp" width="720" height="1013" loading="lazy" alt="Bước 1: mở link bằng Safari"><img src="huong-dan/app-2.webp" width="720" height="1013" loading="lazy" alt="Bước 2: chạm nút Chia sẻ"><img src="huong-dan/app-3.webp" width="720" height="1013" loading="lazy" alt="Bước 3: chọn Thêm vào MH chính"><img src="huong-dan/app-4.webp" width="720" height="1013" loading="lazy" alt="Bước 4: bấm Thêm"><img src="huong-dan/app-5.webp" width="720" height="1013" loading="lazy" alt="Bước 5: mở từ biểu tượng ĐHSP Huế 70"></div>
+<p>Dành cho iPhone, làm theo 5 bước. Trên Android, mở <a href="app/">ứng dụng 70 năm</a> bằng Chrome, chạm dấu ba chấm rồi chọn <b>Thêm vào màn hình chính</b>.</p>
+<p class="nh" style="margin-bottom:22px">Hình minh hoạ, giao diện trên máy bạn có thể hơi khác.</p>
+<ol class="b hinh"><li><h4>Mở link bằng Safari</h4><p>Bấm <a href="app/">mở ứng dụng 70 năm</a>, hoặc quét mã dưới đây. Nếu link mở trong Zalo hay Facebook, hãy chuyển sang Safari.</p><img src="huong-dan/app-1.webp" width="720" height="696" loading="lazy" alt="Hình bước 1: Mở link bằng Safari"></li>
+<li><h4>Chạm nút Chia sẻ</h4><p>Là ô vuông có mũi tên hướng lên. Nếu không thấy, chạm dấu ba chấm trước.</p><img src="huong-dan/app-2.webp" width="720" height="696" loading="lazy" alt="Hình bước 2: Chạm nút Chia sẻ"></li>
+<li><h4>Chọn Thêm vào MH chính</h4><p>Kéo bảng Chia sẻ xuống để tìm dòng này.</p><img src="huong-dan/app-3.webp" width="720" height="696" loading="lazy" alt="Hình bước 3: Chọn Thêm vào MH chính"></li>
+<li><h4>Bấm Thêm</h4><p>Nếu có dòng <b>Mở dưới dạng ứng dụng web</b> thì bật lên.</p><img src="huong-dan/app-4.webp" width="720" height="696" loading="lazy" alt="Hình bước 4: Bấm Thêm"></li>
+<li><h4>Mở từ biểu tượng mới</h4><p>Chạm <b>ĐHSP Huế 70</b> ở màn hình chính để xem trọn màn hình.</p><img src="huong-dan/app-5.webp" width="720" height="696" loading="lazy" alt="Hình bước 5: Mở từ biểu tượng mới"></li></ol>
 
 <h2 id="cai">Cài widget cho iPhone</h2>
-<p>Widget luôn hiện số ngày trên màn hình chính, chạm vào là mở ứng dụng 70 năm. Mở trang này bằng <b>Safari</b> rồi làm lần lượt ba phần.</p>
-<p class="nh">Ảnh từng bước, vuốt ngang để xem.</p>
-<div class="vuot" tabindex="0" role="group" aria-label="Ảnh hướng dẫn cài widget"><img src="huong-dan/widget-1.webp" width="720" height="1013" loading="lazy" alt="Bước 1: cài ứng dụng Scriptable"><img src="huong-dan/widget-2.webp" width="720" height="1013" loading="lazy" alt="Bước 2: mở trang và bấm Tải widget"><img src="huong-dan/widget-3.webp" width="720" height="1013" loading="lazy" alt="Bước 3: mở mục Bản tải về"><img src="huong-dan/widget-4.webp" width="720" height="1013" loading="lazy" alt="Bước 4: chạm vào tệp vừa tải"><img src="huong-dan/widget-5.webp" width="720" height="1013" loading="lazy" alt="Bước 5: bấm Add to My Scripts"><img src="huong-dan/widget-6.webp" width="720" height="1013" loading="lazy" alt="Bước 6: nhấn giữ màn hình chính, chọn Thêm tiện ích"><img src="huong-dan/widget-7.webp" width="720" height="1013" loading="lazy" alt="Bước 7: tìm Scriptable và chọn cỡ"><img src="huong-dan/widget-8.webp" width="720" height="1013" loading="lazy" alt="Bước 8: chọn đúng tên widget ở dòng Script"><img src="huong-dan/widget-9.webp" width="720" height="1013" loading="lazy" alt="Bước 9: widget hiện trên màn hình chính"></div>
-<h3 class="ph"><span>Phần 1</span> Cài ứng dụng Scriptable</h3>
-<ol class="b">
-<li>Mở <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable trên App Store</a> và cài đặt. Ứng dụng miễn phí.</li>
-<li>Mở Scriptable một lần rồi quay lại trang này.</li>
-</ol>
-<h3 class="ph"><span>Phần 2</span> Tải widget về máy</h3>
-<ol class="b">
-<li>Bấm nút dưới đây, chọn <b>Tải về</b> nếu Safari hỏi.<a class="n" style="margin-top:12px" href="widget/Xuan2027-70nam.scriptable" download>Tải widget</a></li>
-<li>Chạm biểu tượng ở đầu thanh địa chỉ, chọn <b>Bản tải về</b>. Nếu không thấy, mở ứng dụng <b>Tệp</b>, vào mục <b>Tải về</b>.</li>
-<li>Chạm vào tệp <b>Xuan2027-70nam</b>. Tệp sẽ mở trong Scriptable.</li>
-<li>Bấm <b>Add to My Scripts</b>. Màn hình toàn chữ mã là bình thường, bạn không cần sửa gì.</li>
-</ol>
-<h3 class="ph"><span>Phần 3</span> Đưa ra màn hình chính</h3>
-<ol class="b">
-<li>Ở màn hình chính, nhấn giữ chỗ trống đến khi các biểu tượng rung.</li>
-<li>Bấm <b>Sửa</b> ở góc trên, chọn <b>Thêm tiện ích</b>, tìm <b>Scriptable</b>.</li>
-<li>Vuốt ngang để chọn cỡ, rồi bấm <b>Thêm tiện ích</b>. Nên chọn cỡ vừa.</li>
-<li>Nhấn giữ widget vừa thêm, chọn <b>Sửa tiện ích</b>. Ở dòng <b>Script</b>, chọn <b>Xuan2027-70nam</b>.</li>
-<li>Chạm ra ngoài và chờ vài giây để hình hiện lên.</li>
-</ol>
+<p>Mở trang này bằng <b>Safari</b> rồi làm theo 9 bước.</p>
+<p class="nh" style="margin-bottom:22px">Hình minh hoạ, giao diện trên máy bạn có thể hơi khác.</p>
+<ol class="b hinh"><li><h4>Cài ứng dụng Scriptable</h4><p>Mở <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable trên App Store</a>, ứng dụng miễn phí. Cài xong thì mở lên một lần, rồi quay lại trang này.</p><img src="huong-dan/widget-1.webp" width="720" height="696" loading="lazy" alt="Hình bước 1: Cài ứng dụng Scriptable"></li>
+<li><h4>Bấm Tải widget</h4><p>Bấm nút dưới đây, chọn <b>Tải về</b> nếu Safari hỏi.</p><a class="n" style="margin-top:12px" href="widget/Xuan2027-70nam.scriptable" download>Tải widget</a><p></p><img src="huong-dan/widget-2.webp" width="720" height="696" loading="lazy" alt="Hình bước 2: Bấm Tải widget"></li>
+<li><h4>Mở mục Bản tải về</h4><p>Chạm biểu tượng ở đầu thanh địa chỉ, chọn <b>Bản tải về</b>. Nếu không thấy, mở ứng dụng <b>Tệp</b>, vào mục <b>Tải về</b>.</p><img src="huong-dan/widget-3.webp" width="720" height="696" loading="lazy" alt="Hình bước 3: Mở mục Bản tải về"></li>
+<li><h4>Chạm vào tệp vừa tải</h4><p>Chạm vào dòng <b>Xuan2027-70nam</b>. Nếu có nhiều dòng, chọn dòng trên cùng.</p><img src="huong-dan/widget-4.webp" width="720" height="696" loading="lazy" alt="Hình bước 4: Chạm vào tệp vừa tải"></li>
+<li><h4>Bấm Add to My Scripts</h4><p>Màn hình toàn chữ mã là bình thường, bạn không cần sửa gì. Bấm nút dưới cùng.</p><img src="huong-dan/widget-5.webp" width="720" height="696" loading="lazy" alt="Hình bước 5: Bấm Add to My Scripts"></li>
+<li><h4>Nhấn giữ màn hình chính</h4><p>Giữ chỗ trống đến khi các biểu tượng rung. Bấm <b>Sửa</b> ở góc trên, chọn <b>Thêm tiện ích</b>.</p><img src="huong-dan/widget-6.webp" width="720" height="696" loading="lazy" alt="Hình bước 6: Nhấn giữ màn hình chính"></li>
+<li><h4>Tìm Scriptable, chọn cỡ</h4><p>Gõ Scriptable vào ô tìm kiếm. Vuốt ngang để chọn cỡ, nên chọn cỡ vừa, rồi bấm <b>Thêm tiện ích</b>.</p><img src="huong-dan/widget-7.webp" width="720" height="696" loading="lazy" alt="Hình bước 7: Tìm Scriptable, chọn cỡ"></li>
+<li><h4>Chọn đúng tên widget</h4><p>Nhấn giữ khung vừa thêm, chọn <b>Sửa tiện ích</b>. Ở dòng <b>Script</b>, chọn <b>Xuan2027-70nam</b>.</p><img src="huong-dan/widget-8.webp" width="720" height="696" loading="lazy" alt="Hình bước 8: Chọn đúng tên widget"></li>
+<li><h4>Xong</h4><p>Chạm ra ngoài, chờ vài giây để hình hiện lên. Chạm vào widget sẽ mở ứng dụng.</p><img src="huong-dan/widget-9.webp" width="720" height="696" loading="lazy" alt="Hình bước 9: Xong"></li></ol>
 
 <h2>Các cỡ để chọn</h2>
 <div class="m"><img src="anh/nho.webp" alt="Widget cỡ nhỏ: logo, chú dê, chữ Xuân Đinh Mùi 2027 và số ngày đến Tết" width="328" height="328"><img src="anh/lon.webp" alt="Widget cỡ lớn: có thêm lịch bốn sự kiện kỷ niệm 70 năm" width="688" height="720"></div>
-<p class="nh">Cỡ nhỏ và cỡ lớn. Cỡ vừa giống hình ở đầu trang. iPhone dùng iOS 27 có thêm cỡ cực lớn.</p>
+<p class="nh">Cỡ nhỏ và cỡ lớn. Cỡ vừa giống hình ở phần Widget trên màn hình chính. iPhone dùng iOS 27 có thêm cỡ cực lớn.</p>
 
 <h2>Nếu gặp trục trặc</h2>
 <details><summary>Widget để trống hoặc hiện chữ "Select script"</summary><p>Nhấn giữ widget, chọn <b>Sửa tiện ích</b>, ở dòng <b>Script</b> chọn <b>Xuan2027-70nam</b>.</p></details>
 <details><summary>Hình bị vỡ hoặc bị cắt</summary><p>Máy đang dùng bản cũ. Cập nhật theo mục ngay dưới đây.</p></details>
 <details><summary>Trong Scriptable có nhiều bản cùng tên</summary><p>Mỗi lần tải lại, Scriptable thêm một bản có số ở cuối. Làm theo mục ngay dưới đây để giữ lại một bản mới nhất.</p></details>
-<details id="c2"><summary>Chạm vào tệp không mở được Scriptable, hoặc cần cập nhật bản mới</summary><p>Bấm <b>Chép mã</b>. Mở Scriptable, bấm dấu <b>+</b>, dán mã vào rồi bấm nút chạy <b>▶</b>. Khi hiện "Đã cài xong", bản mới đã thay bản cũ và các bản trùng có số ở cuối tên đã được xoá. Nếu widget bị trống, nhấn giữ widget, chọn <b>Sửa tiện ích</b> và chọn lại <b>Xuan2027-70nam</b>. Nếu cài lần đầu, làm tiếp phần 3.</p><pre id="ma"></pre><button class="n p" id="chep" type="button">Chép mã</button></details>
+<details id="c2"><summary>Chạm vào tệp không mở được Scriptable, hoặc cần cập nhật bản mới</summary><p>Bấm <b>Chép mã</b>. Mở Scriptable, bấm dấu <b>+</b>, dán mã vào rồi bấm nút chạy <b>▶</b>. Khi hiện "Đã cài xong", bản mới đã thay bản cũ và các bản trùng có số ở cuối tên đã được xoá. Nếu widget bị trống, nhấn giữ widget, chọn <b>Sửa tiện ích</b> và chọn lại <b>Xuan2027-70nam</b>. Nếu cài lần đầu, làm tiếp từ bước 6.</p><pre id="ma"></pre><button class="n p" id="chep" type="button">Chép mã</button></details>
 <details><summary>Số ngày chưa đổi</summary><p>iPhone tự quyết định lúc làm mới widget, nên số ngày có thể đổi trễ một chút sau nửa đêm.</p></details>
 <details><summary>Muốn gỡ widget</summary><p>Nhấn giữ widget trên màn hình chính, chọn <b>Xoá tiện ích</b>. Nếu không dùng nữa, xoá luôn ứng dụng Scriptable.</p></details>
 <details><summary>Điện thoại Android</summary><p>Widget chỉ dành cho iPhone và iPad. Trên Android, hãy <a href="#cai-app">cài ứng dụng toàn màn hình</a>.</p></details>
@@ -100,6 +104,14 @@ const k=xuan?(t>1?"Mv":"Mt"+(1-t)):l>0?"Mv7":l===0?"Mle":"Mna",so=k==="Mv"?t:k==
 const mo={Mv:t+" ngày đến Tết Đinh Mùi",Mv7:l+" ngày đến lễ kỷ niệm 70 năm",Mt0:"29 Tết, đêm giao thừa",Mt1:"Mồng 1 Tết, An khang - Thịnh vượng",Mt2:"Mồng 2 Tết, Vạn sự như ý",Mt3:"Mồng 3 Tết, Sức khoẻ - Bình an",Mle:"70 năm một mái trường. Lễ kỷ niệm, 9 giờ",Mna:"1957 - 2027, Tự hào 70 năm"}[k];
 x.innerHTML='<img class="nen" src="anh/w/'+(xuan?"M0":"M1")+'.webp" alt="'+mo+'"><img src="anh/w/'+k+'.webp" alt="" style="left:'+P[k][0]+"%;top:"+P[k][1]+"%;width:"+P[k][2]+'%">'+(so===null?"":'<b aria-hidden="true" class="'+(xuan?"":"y")+'" style="left:'+(xuan?79.94:78.49)+"%;top:"+(xuan?50:39)+'%">'+so+"</b>")}
 ve();setInterval(ve,6e4);
+// Hình giới thiệu: hai màn đếm ngược hiện số thật
+const VT={"dem1":[[50,45.16,24.5],[28.05,64.62,7.15],[50,64.62,7.15],[71.94,64.62,7.15]],"dem0":[[50,53.98,24.5],[28.05,73.44,7.15],[50,73.44,7.15],[71.94,73.44,7.15]]},G=(k,a)=>'<img src="anh/gt/'+k+'.webp" width="520" height="1125" alt="'+a+'">',DEM=k=>G(k,k==="dem0"?"Màn hình đếm ngược đến Tết Đinh Mùi":"Màn hình đếm ngược đến lễ 70 năm")+'<div class="so1'+(k==="dem1"?" y":"")+'" aria-hidden="true">'+VT[k].map(v=>'<b style="left:'+v[0]+"%;top:"+v[1]+"%;font-size:"+v[2]+'cqw"></b>').join("")+"</div>";
+let gd;function gt(){const t=Date.now(),mTet=TET*864e5-252e5,mLe=LE*864e5+72e5,k=t<mTet?0:t<HET*864e5-252e5?1:t<LE*864e5-252e5?2:3;
+if(k!==gd){gd=k;const l1=G("lixi1","Chọn một trong ba bao lì xì"),l2=G("lixi2","Trúng lì xì 20.000đ, hình minh hoạ"),le=G("le","70 năm một mái trường, lễ kỷ niệm 9 giờ");
+document.getElementById("ba").innerHTML=(k===0?[DEM("dem0"),l2,l1]:k===1?[DEM("dem1"),l2,l1]:k===2?[l1,le,DEM("dem1")]:[l1,DEM("dem1"),le]).map(h=>'<div class="m1">'+h+"</div>").join("");
+document.getElementById("lx").hidden=t>=mTet+864e5}
+const b=document.querySelectorAll(".so1 b");if(!b.length)return;const s=Math.max(0,Math.floor(((k===0?mTet:mLe)-t)/1e3)),p=n=>String(n).padStart(2,"0");[Math.floor(s/86400),p(Math.floor(s/3600)%24),p(Math.floor(s/60)%60),p(s%60)].forEach((v,i)=>b[i].textContent=v)}
+gt();setInterval(gt,1e3);
 const url=new URL("widget/Xuan2027-70nam.js",location.href.split("#")[0]).href;
 const ma=`const t = await new Request("${url}").loadString()
 if (!t.includes("TET = [2027")) throw new Error("Chưa tải được, hãy thử lại")
