@@ -144,10 +144,16 @@ document.getElementById("lx").hidden=t>=mTet+864e5;
 const n=document.getElementById("n70");n.hidden=k>1;document.getElementById("hai70").innerHTML=k>1?"":[[DEM("dem1"),"Từ 9/2, đếm ngược đến lễ"],[le,"Đúng ngày lễ 17/4"]].map(([h,c])=>'<figure><div class="m2">'+h+"</div><figcaption>"+c+"</figcaption></figure>").join("")}
 const p=n=>String(n).padStart(2,"0");document.querySelectorAll(".so1").forEach(e=>{const s=Math.max(0,Math.floor(((e.classList.contains("y")?mLe:mTet)-t)/1e3));[Math.floor(s/86400),p(Math.floor(s/3600)%24),p(Math.floor(s/60)%60),p(s%60)].forEach((v,i)=>e.children[i].textContent=v);e.classList.toggle("r3",s>=864e4)})}
 gt();setInterval(gt,1e3);
-// Mỗi lần chỉ hiện một phần hướng dẫn; link #cai, #cai-app, #w3... mở đúng phần chứa nó
-const PH=[...document.querySelectorAll(".phan")];
-function moPhan(cuon){let e=null;try{e=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}const p=e&&e.closest(".phan");if(p||cuon===0){const c=p||PH[0];PH.forEach(x=>x.hidden=x!==c);document.querySelectorAll(".chon a").forEach(a=>a.getAttribute("href")==="#"+c.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}if(p)requestAnimationFrame(()=>e.scrollIntoView({behavior:"instant",block:"start"}));else if(e){const d=e.closest("details");if(d)d.open=true}}
-moPhan(0);addEventListener("hashchange",()=>moPhan(1));document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)moPhan(1)});
+// Mỗi lần chỉ hiện một phần hướng dẫn; link #cai, #cai-app, #w3... mở đúng phần chứa nó.
+// Mở link thường thì luôn ở đầu trang: không nhớ chỗ cuộn cũ, và bỏ đuôi # khỏi địa chỉ sau khi đã cuộn tới
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+const PH=[...document.querySelectorAll(".phan")],hien=c=>{PH.forEach(x=>x.hidden=x!==c);document.querySelectorAll(".chon a").forEach(a=>a.getAttribute("href")==="#"+c.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};
+function dich(){try{return location.hash.length>1?document.getElementById(decodeURIComponent(location.hash.slice(1))):null}catch{return null}}
+function toi(e){const p=e.closest(".phan"),d=e.closest("details");if(p)hien(p);if(d)d.open=true;e.scrollIntoView({behavior:"instant",block:"start"})}
+const boDuoi=()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
+hien(PH[0]);const dau=dich();if(dau)toi(dau);
+addEventListener("load",()=>{if(dau)toi(dau);else if(!location.hash)scrollTo({top:0,behavior:"instant"});boDuoi()});
+addEventListener("hashchange",()=>{const e=dich();if(e)requestAnimationFrame(()=>{toi(e);boDuoi()})});
 document.getElementById("cheplink").onclick=async e=>{const b=e.currentTarget,l=new URL("app/",location.href.split("#")[0]).href;try{await navigator.clipboard.writeText(l);b.textContent="Đã chép, hãy dán vào Safari"}catch{b.textContent=l}};
 const url=new URL("widget/Xuan2027-70nam.js",location.href.split("#")[0]).href;
 const ma=`const t = await new Request("${url}").loadString()
