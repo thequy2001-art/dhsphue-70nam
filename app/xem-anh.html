@@ -17,11 +17,11 @@ h1{font:700 20px/1.25 Play,Georgia,serif}
 .mt{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#000a;color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}.mt svg{width:24px}#t{left:12px}#s{right:12px}.mt[disabled]{opacity:.25}@media(hover:none){.mt{display:none}}
 .ch{flex:none;text-align:center;padding:4px 18px 8px;min-height:54px}.ch b{display:block;font-size:17px;text-wrap:balance}.ch span{color:#CDBFA6;font-variant-numeric:tabular-nums}
 .nho{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#26211A;padding:15px 10px;position:relative}.nho::-webkit-scrollbar{display:none}.nho button{flex:none;width:58px;height:58px;padding:0;border:0;border-radius:4px;overflow:hidden;opacity:.5;cursor:pointer;background:#0c0a08}.nho button[aria-current]{opacity:1;box-shadow:0 0 0 3px #FFD02E}.nho img{width:100%;height:100%;object-fit:cover;display:block}
-footer{flex:none;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;color:#CDBFA6;letter-spacing:.02em}.tb{margin:auto;padding:30px;text-align:center}
+footer{flex:none;min-height:46px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;color:#CDBFA6;letter-spacing:.02em}.tb{margin:auto;padding:30px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body><header><a class="ve" id="ve" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Quay lại</a><h1>Ảnh Trường xưa và nay</h1></header>
 <main class="phim"><button class="mt" id="t" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dai" id="dai" tabindex="0" role="group" aria-label="Cuộn phim ảnh Trường"><p class="tb">Đang mở ảnh...</p></div><button class="mt" id="s" type="button" aria-label="Ảnh sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></main>
-<div class="ch" aria-live="polite"><b id="ten"></b><span id="so"></span></div><div class="nho" id="nho"></div><footer>Photo by Trương Za Za</footer>
+<div class="ch" aria-live="polite"><b id="ten"></b><span id="so"></span></div><div class="nho" id="nho"></div><footer id="tg"></footer>
 <script>
 // Ảnh nằm trong thư mục Google Drive. Danh sách anh-truong.json được cong-cu/lay-anh.mjs cập nhật mỗi 10 phút
 const KHO="https://raw.githubusercontent.com/thequy2001-art/dhsphue-70nam/main/app/anh-truong.json";
@@ -30,19 +30,22 @@ if(navigator.standalone===true)document.documentElement.classList.add("dung");$(
 const lon=(x,w)=>"https://lh3.googleusercontent.com/d/"+x.id+"=w"+w,phu=(x,w)=>"https://drive.google.com/thumbnail?id="+x.id+"&sz=w"+w;
 // Bỏ đuôi tệp và số thứ tự ở đầu; tên máy ảnh tự đặt thì không hiện
 const ten=t=>{t=t.replace(/\.\w{2,5}$/,"").trim();return/^(IMG|DSC|DSCF|PXL|MVIMG|VID|Screenshot|FB_IMG|received|z\d)[-_ ]?\d/i.test(t)||/^[\da-f_-]{8,}$/i.test(t)?"":t.replace(/^\d{1,3}[\s._-]+(?=\D)/,"").replace(/_/g," ")};
+// Ảnh xưa ghi "Ảnh tư liệu", ảnh mới ghi tên người chụp. Ảnh trong thư mục con có chữ "xưa" hoặc "tư liệu" là ảnh xưa,
+// thư mục con khác là ảnh mới; ảnh để ngoài thì theo danh sách mã dưới đây
+const XUA=new Set(["1U1YPoHN95n_h2Mzk91S7cYuZkyotR9hp","1a33jYclZC9YTc8l01oa1cqgL9lZLu4RK","16_6V97U7_28l4pbVwE85ggR5rQoWbJ8j","1henAG27II8Gb_yYwJAarQ7c7GqM11glg","1riQo_5TD-ogcKyHzPZu1Tq1suOiiWx7F","1jzQpTz_B2DVgWCgYIy4gC5NMGYvoKaJd","1SkKebWFZiDHoRZq1r745F5iNGAc1kx7V","1ZvFH1emqWPq53ueFnWIR00GWMIrPCbai","1D767zr9KdblQwYbtQ1K6sHuY_wJS2RLD","1FKKKO7QmRL5x6QspeIXGv1KkzcwtyIQG","1tSCjqQ0xY_z9inkMOJ76D0TAWLx_kB_Q","1ZugRfd6obTan9vLQnDzA3xSvb9pF3nPX","1Wc_KBXjRQaGKjqSN9eaLBfaeoExAjbWO"]),laXua=x=>x.nhom?/xưa|tư liệu/i.test(x.nhom.normalize("NFC")):XUA.has(x.id);
 let ds=[],nay=-1;
 function anh(x,w,c){const i=new Image();i.className=c||"";i.alt=c?"":x.hien||"Ảnh Trường";i.decoding="async";i.onerror=()=>{i.onerror=null;i.src=phu(x,w)};i.src=lon(x,w);return i}
 function nap(n){const x=ds[n];if(!x||x.nap)return;x.nap=true;const k=dai.children[n].firstChild;k.append(anh(x,200,"mo"),anh(x,1400));
 if(x.video){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Phát video");b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';b.onclick=()=>{const f=document.createElement("iframe");f.allow="autoplay; fullscreen";f.title="Video";f.src="https://drive.google.com/file/d/"+x.id+"/preview";k.append(f);b.remove()};k.append(b)}}
 function chon(n){if(n===nay||!ds[n])return;const cu=ds[nay]&&dai.children[nay].querySelector("iframe");if(cu){ds[nay].nap=false;dai.children[nay].firstChild.replaceChildren()}
-nay=n;[n,n+1,n-1,n+2].forEach(nap);$("ten").textContent=[ds[n].nhom,ds[n].hien].filter(Boolean).join(": ");$("so").textContent=(n+1)+" / "+ds.length;$("t").disabled=n===0;$("s").disabled=n===ds.length-1;
+nay=n;[n,n+1,n-1,n+2].forEach(nap);$("ten").textContent=[ds[n].nhom,ds[n].hien].filter(Boolean).join(": ");$("tg").textContent=ds[n].xua?"Ảnh tư liệu":"Photo by Trương Za Za";$("so").textContent=(n+1)+" / "+ds.length;$("t").disabled=n===0;$("s").disabled=n===ds.length-1;
 [...nho.children].forEach((b,i)=>i===n?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));const b=nho.children[n];nho.scrollTo({left:b.offsetLeft-nho.clientWidth/2+29,behavior:"smooth"})}
 const den=(n,em)=>dai.scrollTo({left:n*dai.children[0].offsetWidth,behavior:em?"smooth":"instant"});
 dai.addEventListener("scroll",()=>{if(ds.length)chon(Math.max(0,Math.min(ds.length-1,Math.round(dai.scrollLeft/dai.children[0].offsetWidth))))},{passive:true});
 $("t").onclick=()=>den(nay-1,1);$("s").onclick=()=>den(nay+1,1);addEventListener("keydown",e=>{if(e.key==="ArrowLeft"&&nay>0){e.preventDefault();den(nay-1,1)}if(e.key==="ArrowRight"&&nay<ds.length-1){e.preventDefault();den(nay+1,1)}});
 // Khung hình lấy theo chỗ trống giữa tiêu đề và dải ảnh nhỏ
 new ResizeObserver(()=>{const p=dai.parentNode;dai.style.setProperty("--r",Math.floor(Math.max(150,Math.min(p.clientWidth-34,(p.clientHeight-84)/1.18,640)))+"px");if(ds.length&&nay>=0)den(nay)}).observe(dai.parentNode);
-function dung(l){ds=[...l.filter(x=>!x.video),...l.filter(x=>x.video)].map(x=>({...x,hien:ten(x.ten)}));if(!ds.length){dai.innerHTML='<p class="tb">Chưa có ảnh nào. Bạn quay lại sau nhé.</p>';return}
+function dung(l){l=l.map(x=>({...x,hien:ten(x.ten),xua:laXua(x)}));const a=l.filter(x=>!x.video);ds=[...a.filter(x=>x.xua),...a.filter(x=>!x.xua),...l.filter(x=>x.video)];if(!ds.length){dai.innerHTML='<p class="tb">Chưa có ảnh nào. Bạn quay lại sau nhé.</p>';return}
 dai.replaceChildren(...ds.map(()=>{const o=document.createElement("div"),k=document.createElement("div");o.className="o";k.className="k";o.append(k);return o}));
 nho.replaceChildren(...ds.map((x,i)=>{const b=document.createElement("button"),a=anh(x,160);b.type="button";b.setAttribute("aria-label",(x.video?"Video ":"Ảnh ")+(i+1));a.alt="";b.append(a);b.onclick=()=>den(i,Math.abs(i-nay)<4);return b}));chon(0)}
 (async()=>{for(const u of[KHO,"anh-truong.json"])try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return dung(await r.json())}catch{}dai.innerHTML='<p class="tb">Chưa mở được ảnh. Hãy kiểm tra mạng rồi thử lại.</p>'})();
