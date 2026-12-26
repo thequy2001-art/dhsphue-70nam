@@ -140,7 +140,7 @@ footer{background:#0A3576;color:#fff;text-align:center;padding:28px 18px;font-si
 
 <h2>Đăng ký gặp mặt tại các địa phương</h2>
 <p>Quét mã hoặc bấm nút để mở phiếu đăng ký.</p><img class="qr" src="anh/qr.png" alt="Mã QR mở phiếu đăng ký gặp mặt" width="600" height="600"><div class="cta"><a class="n v" href="https://forms.gle/axEofDPmXLq5qziBA" target="_blank" rel="noopener">Mở phiếu đăng ký</a></div>
-</main><footer><b>Trường Đại học Sư phạm, Đại học Huế</b><br>34 Lê Lợi, P. Thuận Hoá, TP Huế<br>Điện thoại liên hệ: <a href="tel:+842343824243">02343.824243</a><br>Trang web: <a href="https://dhsphue.edu.vn">https://dhsphue.edu.vn</a><p class="bll">Ứng dụng do Ban liên lạc CSV<br>Trường Đại học Sư phạm, Đại học Huế thực hiện.</p></footer>
+</main><footer><b>Trường Đại học Sư phạm, Đại học Huế</b><br>34 Lê Lợi, P. Thuận Hoá, TP Huế<br>Điện thoại liên hệ: <a href="tel:+842343824243">02343.824243</a><br>Trang web: <a href="https://dhsphue.edu.vn">https://dhsphue.edu.vn</a><p class="bll">Ứng dụng do Ban liên lạc Cựu sinh viên<br>Trường Đại học Sư phạm, Đại học Huế thực hiện.</p></footer>
 <script>
 // Bản thử: thêm ?thu=2027-02-06T08:00 vào địa chỉ để xem như đang ở thời điểm đó (giờ Việt Nam), xem app/thu.html
 const THU=(()=>{const m=(new URLSearchParams(location.search).get("thu")||"").match(/^(202[67])-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::(\d\d))?$/);if(!m)return false;const that=Date.now.bind(Date),lech=Date.UTC(m[1],m[2]-1,m[3],m[4]-7,m[5],m[6]||0)-that();Date.now=()=>that()+lech;return true})();
