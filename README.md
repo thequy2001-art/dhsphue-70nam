@@ -30,7 +30,7 @@ Trường Đại học Sư phạm, Đại học Huế
 |---|---|
 | `index.html` | Trang giới thiệu, hướng dẫn cài, lịch sự kiện và đăng ký gặp mặt |
 | `app/` | Ứng dụng toàn màn hình, trang xem ảnh |
-| `cong-cu/` | Đọc danh sách ảnh từ Google Drive, chạy mỗi 10 phút |
+| `cong-cu/` | Đọc danh sách ảnh từ Google Drive, chạy định kỳ |
 | `huong-dan/` | Ảnh hướng dẫn từng bước |
 | `widget/` | Tệp cài widget (hai định dạng, cùng nội dung) |
 | `anh/`, `font/` | Hình ảnh và phông chữ của trang |
