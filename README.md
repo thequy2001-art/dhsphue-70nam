@@ -1,18 +1,22 @@
-# Widget Xuân 2027 và 70 năm Trường Đại học Sư phạm, Đại học Huế
+# Ứng dụng và widget Xuân 2027 và 70 năm Trường Đại học Sư phạm, Đại học Huế
 
-Widget iPhone cho cựu sinh viên: đếm ngày đến Tết Đinh Mùi, sau Tết tự chuyển sang đếm ngược lễ kỷ niệm 70 năm (17/4/2027, dự kiến).
+Dành cho cựu sinh viên: đếm ngày đến Tết Đinh Mùi, sau Tết tự chuyển sang đếm ngược lễ kỷ niệm 70 năm (17/4/2027, dự kiến).
 
 ![Widget cỡ vừa](anh/vua.webp)
 
-## Cách cài trên iPhone
+## Ứng dụng toàn màn hình
+
+Mở https://thequy2001-art.github.io/dhsphue-70nam/app/ bằng Safari (iPhone) hoặc Chrome (Android), rồi chọn **Thêm vào MH chính**. Ứng dụng đếm từng giây, có nút hẹn về thăm Trường và lì xì mồng 1 Tết.
+
+## Cài widget trên iPhone
 
 **Phần 1: Cài Scriptable.** Cài ứng dụng miễn phí [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) và mở một lần.
 
-**Phần 2: Tải widget.** Mở [trang hướng dẫn](https://thequy2001-art.github.io/dhsphue-70nam/) bằng Safari, bấm **Tải widget**, rồi chạm vào tệp trong **Bản tải về** để mở bằng Scriptable.
+**Phần 2: Tải widget.** Mở [trang hướng dẫn](https://thequy2001-art.github.io/dhsphue-70nam/) bằng Safari, bấm **Tải widget**, mở **Bản tải về**, chạm vào tệp rồi bấm **Add to My Scripts**.
 
 **Phần 3: Đưa ra màn hình chính.** Nhấn giữ màn hình, chọn **Sửa**, **Thêm tiện ích**, tìm **Scriptable** và chọn cỡ. Nhấn giữ widget, chọn **Sửa tiện ích**, ở dòng **Script** chọn **Xuan2027-70nam**.
 
-Cách cập nhật và xử lý trục trặc có trên trang hướng dẫn.
+Ảnh từng bước, cách cập nhật và xử lý trục trặc có trên trang hướng dẫn.
 
 ## Liên hệ
 
@@ -25,15 +29,17 @@ Trường Đại học Sư phạm, Đại học Huế
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html` | Trang hướng dẫn cài, lịch sự kiện và đăng ký gặp mặt |
+| `app/` | Ứng dụng toàn màn hình |
+| `huong-dan/` | Ảnh hướng dẫn từng bước |
 | `widget/` | Tệp cài widget (hai định dạng, cùng nội dung) |
 | `anh/`, `font/` | Hình ảnh và phông chữ của trang |
 
 ## Đổi ngày
 
-Sửa `TET`, `HET_TET`, `LE` ở đầu `widget/Xuan2027-70nam.js`, làm tương tự trong tệp `.scriptable`, và dòng `TET=...` ở cuối `index.html`.
+Sửa `TET`, `HET_TET`, `LE` ở đầu `widget/Xuan2027-70nam.js`, làm tương tự trong tệp `.scriptable`, dòng `TET=...` ở cuối `index.html` và trong `app/index.html`.
 
 ## Bản quyền
 
 - **Mã nguồn** (HTML, CSS, JavaScript): giấy phép [MIT](LICENSE).
 - **Logo, tên và hình ảnh** của Trường Đại học Sư phạm, Đại học Huế, cùng các hình trang trí (chú dê, cành mai, chữ "Xuân Đinh Mùi 2027"): **không** thuộc giấy phép MIT, kể cả phần hình được nhúng trong tệp ở thư mục `widget/`. Không dùng lại khi chưa được chủ sở hữu cho phép.
-- **Phông chữ** Be Vietnam Pro và Playfair Display: giấy phép SIL Open Font License, xem [`font/OFL-BeVietnamPro.txt`](font/OFL-BeVietnamPro.txt) và [`font/OFL-PlayfairDisplay.txt`](font/OFL-PlayfairDisplay.txt).
+- **Phông chữ** Be Vietnam Pro, Playfair Display và Charm: giấy phép SIL Open Font License, xem [`font/OFL-BeVietnamPro.txt`](font/OFL-BeVietnamPro.txt), [`font/Charm-OFL.txt`](font/Charm-OFL.txt) và [`font/OFL-PlayfairDisplay.txt`](font/OFL-PlayfairDisplay.txt).
