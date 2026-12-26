@@ -62,7 +62,7 @@ if(WID)GOC.classList.add("wid");
 if(BT){GOC.classList.add("bt");const do_=()=>{const e=document.createElement("i");e.style.cssText="position:absolute;visibility:hidden;height:100dvh";GOC.append(e);const h=e.offsetHeight;e.remove();const d=innerHeight>innerWidth?Math.min(120,Math.max(0,screen.height-h)):0;GOC.style.setProperty("--du",d+"px");GOC.style.setProperty("--pb",d>20?"12px":"calc(var(--sb) + 8px)")};do_();addEventListener("resize",do_);setTimeout(do_,400)}
 let DK;const nen='<div class="bg"></div><img class="mai" src="anh/'+(WID||BT?"mai3":"mai2")+'.webp" alt=""><img class="lo" src="anh/logohd.webp" alt="Logo Trường Đại học Sư phạm Huế">',chu='<img class="chu" src="anh/chuvang.webp" alt="Xuân Đinh Mùi 2027">',KH='<p class="kh">Tự hào truyền thống - Kiến tạo tương lai</p>';
 // Địa chỉ bộ đếm: dán link Apps Script (kết thúc bằng /exec) vào giữa hai dấu ngoặc kép
-const MAY_CHU="https://script.google.com/macros/s/AKfycbyLrWPkxcWMA8XhlRjpnA5CXuZ4aoQvzWXEUWZCg8syoKjprk_MNl2UJ14Z3kIWUKkQ/exec";
+const MAY_CHU="https://script.google.com/macros/s/AKfycbw4KzLS3JJQ18D1Tka0A2Kx2xceKgpR3RVwbneROUBoeFRysRhRMCeNchRNk_mPQqsyjw/exec";
 const nhoTam={},kho=THU?{lay:k=>nhoTam[k]??null,ghi(k,v){nhoTam[k]=v}}:{lay(k){try{return localStorage.getItem(k)}catch{return null}},ghi(k,v){try{localStorage.setItem(k,v)}catch{}}};
 if(WID&&/^[a-f0-9]{32}$/.test(TU.get("ma")||""))kho.ghi("ma",TU.get("ma"));
 function maMay(){let m=kho.lay("ma");if(!m){m=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");kho.ghi("ma",m)}return m}

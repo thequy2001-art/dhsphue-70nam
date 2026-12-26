@@ -186,9 +186,9 @@ const n=document.getElementById("n70");n.hidden=k>1;document.getElementById("hai
 const p=n=>String(n).padStart(2,"0");document.querySelectorAll(".so1").forEach(e=>{const s=Math.max(0,Math.floor(((e.classList.contains("y")?mLe:mTet)-t)/1e3));[Math.floor(s/86400),p(Math.floor(s/3600)%24),p(Math.floor(s/60)%60),p(s%60)].forEach((v,i)=>e.children[i].textContent=v);e.classList.toggle("r3",s>=864e4)})}
 gt();setInterval(gt,1e3);
 // Phiếu đăng ký ngay trên trang. Chỉ hiện khi máy chủ đã nhận được phiếu, chưa thì giữ phiếu Google
-(()=>{const MC="https://script.google.com/macros/s/AKfycbyLrWPkxcWMA8XhlRjpnA5CXuZ4aoQvzWXEUWZCg8syoKjprk_MNl2UJ14Z3kIWUKkQ/exec",$=i=>document.getElementById(i),F=$("fdk"),mo=$("modk"),nut=$("dkg");let so=1;
+(()=>{const MC="https://script.google.com/macros/s/AKfycbw4KzLS3JJQ18D1Tka0A2Kx2xceKgpR3RVwbneROUBoeFRysRhRMCeNchRNk_mPQqsyjw/exec",$=i=>document.getElementById(i),F=$("fdk"),mo=$("modk"),nut=$("dkg");let so=1;
 const bat=()=>{$("dkcu").hidden=true;$("dkmoi").hidden=false;if(Date.now()>=Date.UTC(2027,0,10,17)){const q=F.elements.noi[0];q.disabled=true;q.checked=false;q.nextSibling.lastChild.textContent="Đã tổ chức"}};
-if(THU)bat();else fetch(MC+"?dk=1").then(r=>r.json()).then(k=>{if(k.dangKy)bat()}).catch(()=>{});
+if(THU)bat();else fetch(MC+"?dk=1").then(r=>r.json()).then(k=>{if(k.dangKy>1)bat()}).catch(()=>{});
 mo.onclick=()=>{F.hidden=false;mo.hidden=true;mo.setAttribute("aria-expanded","true");F.scrollIntoView({behavior:"smooth",block:"start"})};
 F.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{so=Math.min(20,Math.max(1,so+ +b.dataset.n));$("snv").textContent=so});
 const sdt=x=>x.replace(/[^\d+]/g,"").replace(/^\+?84/,"0"),kt={noi:v=>!!v,ten:v=>v.trim().length>1,dt:v=>/^0\d{9}$/.test(sdt(v)),khoa:v=>!!v,khoaHoc:v=>!!v.trim(),email:v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())};

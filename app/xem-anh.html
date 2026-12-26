@@ -49,7 +49,7 @@ function dung(l){l=l.map(x=>({...x,hien:ten(x.ten),xua:laXua(x)}));l.sort(xep);c
 dai.replaceChildren(...ds.map(()=>{const o=document.createElement("div"),k=document.createElement("div");o.className="o";k.className="k";o.append(k);return o}));
 nho.replaceChildren(...ds.map((x,i)=>{const b=document.createElement("button"),a=anh(x,160);b.type="button";b.setAttribute("aria-label",(x.video?"Video ":"Ảnh ")+(i+1));a.alt="";b.append(a);b.onclick=()=>den(i,Math.abs(i-nay)<4);return b}));chon(0)}
 // Hiện ngay danh sách lưu sẵn, rồi hỏi Google Drive danh sách mới nhất; khác thì dựng lại, giữ ảnh đang xem
-const SONG="https://script.google.com/macros/s/AKfycbyLrWPkxcWMA8XhlRjpnA5CXuZ4aoQvzWXEUWZCg8syoKjprk_MNl2UJ14Z3kIWUKkQ/exec?anh=1",khoa=l=>JSON.stringify(l.map(x=>[x.id,x.ten,x.nhom||""]).sort());
+const SONG="https://script.google.com/macros/s/AKfycbw4KzLS3JJQ18D1Tka0A2Kx2xceKgpR3RVwbneROUBoeFRysRhRMCeNchRNk_mPQqsyjw/exec?anh=1",khoa=l=>JSON.stringify(l.map(x=>[x.id,x.ten,x.nhom||""]).sort());
 (async()=>{let cu=null;const moi=fetch(SONG).then(r=>r.json()).then(k=>Array.isArray(k.anh)&&k.anh.length?k.anh:null).catch(()=>null);
 for(const u of[KHO,"anh-truong.json"])try{const r=await fetch(u,{cache:"no-store"});if(r.ok){cu=await r.json();dung(cu);break}}catch{}
 const m=await moi;if(m&&(!cu||khoa(m)!==khoa(cu))){const id=ds[nay]&&ds[nay].id,phat=dai.querySelector("iframe");if(!phat){nay=-1;dung(m);const n=ds.findIndex(x=>x.id===id);if(n>0){den(n);chon(n)}}}
