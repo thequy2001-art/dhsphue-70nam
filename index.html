@@ -32,6 +32,7 @@ h2{font:700 27px/1.3 Play,Georgia,serif;font-feature-settings:"lnum";margin:46px
 .lx{margin-top:44px;border-radius:26px;padding:30px 20px 26px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#F0483A,#C21818 60%,#9E0F12)}.lx h2{margin:0;font:700 40px/1.2 Charm,Play,serif;color:#FFE79A}.lx p{margin:10px auto 0;max-width:430px;text-wrap:pretty}.lx .n{margin-top:22px}.bb{display:flex;justify-content:center;gap:14px;margin:30px 0 6px}.bb span{position:relative;width:88px;height:132px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#FF5B47,#D01B1B);box-shadow:0 10px 20px #5b060688,inset 0 0 0 1.5px #FFD97A;animation:lac 2.8s ease-in-out infinite}.bb span:nth-child(2){margin-top:-12px;animation-delay:.3s}.bb span:nth-child(3){animation-delay:.6s}.bb span::before{content:"";position:absolute;left:-12%;right:-12%;top:-32px;height:74px;border-radius:0 0 50% 50%;background:linear-gradient(#EE3A2C,#CF2019);box-shadow:0 2px 0 #FFD97A,0 5px 8px #0004}.bb i{position:absolute;left:50%;top:26px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8,#F0BE3C 60%,#B97F16);display:grid;place-items:center;font:700 11px Play,serif;color:#A31212}.bb img{position:absolute;left:50%;bottom:8px;height:56px;width:auto;transform:translateX(-50%)}
 @keyframes lac{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}95%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .n70{margin-top:28px;border-radius:26px;padding:30px 20px 24px;text-align:center;background:linear-gradient(170deg,#fff 35%,#BFE2F8);border:2px solid #C8201A}.n70 h2{margin:0;color:#C8201A;font-size:29px;line-height:1.25}.n70>p{margin:12px auto 0;max-width:440px;text-wrap:pretty}.n70 .n{margin-top:24px;background:#C8201A}.hai70{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:420px;margin:24px auto 0}.hai70 figure{margin:0}.m2{position:relative;border:5px solid #0b1a33;border-radius:26px;overflow:hidden;box-shadow:0 12px 26px #0A357644}.m2>img{display:block;width:100%}.hai70 figcaption{margin-top:10px;font-weight:600;font-size:15px;line-height:1.4}
+.wt{margin:26px 0 0;font-size:19px;color:#C2410C}.wt+.nha{margin-top:10px}.nha.n7{background:linear-gradient(160deg,#F3C9A0,#D9574A 60%,#A3201F)}.x b.y.r3{font-size:10.6cqw}.lon2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.lon2 img{display:block;width:100%;border-radius:20px;box-shadow:0 8px 20px #0A4A9C38}@media(max-width:560px){.lon2{grid-template-columns:1fr}.lon2 img{border-radius:28px}}
 .nha{margin-top:18px;padding:20px 16px 18px;border-radius:30px;background:linear-gradient(160deg,#6FB6E8,#2B6CB0 60%,#1D4B86)}.bt{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;text-align:center;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}.bt u{display:block;width:54px;height:54px;border-radius:14px;margin:0 auto 6px;overflow:hidden;text-decoration:none}.bt u img{width:100%;display:block}
 .n{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:15px;border-radius:14px;background:#0F5FB3;color:#fff}.n.v{background:#FFD02E;color:#0A2F6B}.n.p{background:#fff;color:#0F5FB3;border:2px solid #0F5FB3;width:100%;font-family:inherit;cursor:pointer}
 .n:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #E5342B;outline-offset:3px}a{color:#0F5FB3}
@@ -60,8 +61,15 @@ footer{background:#0A3576;color:#fff;text-align:center;padding:28px 18px;font-si
 <a class="n" href="#su-kien">Xem lịch sự kiện 70 năm</a></section>
 
 <h2>Widget trên màn hình chính</h2>
-<p>Nhìn là thấy còn bao nhiêu ngày. Chạm vào là mở ứng dụng.</p>
+<p>Nhìn là thấy còn bao nhiêu ngày. Chạm vào là mở ứng dụng. Widget tự đổi hình theo từng dịp, bạn chỉ cài một lần.</p>
+<h3 class="wt" id="wt1">Đếm ngược Xuân Đinh Mùi</h3>
 <div class="nha"><div class="the"><div class="x" id="x"></div></div><div class="bt" aria-hidden="true"><div><u><img src="anh/icon70-180.png" alt=""></u>ĐHSP Huế 70</div><div><u style="background:#E5534B"></u>Lịch</div><div><u style="background:#3FAE6A"></u>Bản đồ</div><div><u style="background:#E9C646"></u>Ghi chú</div></div></div>
+<div id="w70"><h3 class="wt">Sau Tết, đếm ngược lễ 70 năm</h3>
+<div class="nha n7"><div class="the"><div class="x" id="x7"></div></div></div></div>
+<div id="wle"><h3 class="wt">Đúng ngày lễ 17/4</h3>
+<div class="nha n7"><div class="the"><div class="x" id="xle"></div></div></div></div>
+<h3 class="wt">Cỡ lớn, có thêm lịch sự kiện</h3>
+<div class="lon2"><img src="anh/lon.webp" width="1032" height="1080" loading="lazy" alt="Widget cỡ lớn đếm ngược Xuân, có lịch bốn sự kiện 70 năm"><img src="anh/lon70.webp" width="1032" height="1080" loading="lazy" alt="Widget cỡ lớn đếm ngược lễ 70 năm, có ảnh cổng Trường và lịch sự kiện"></div>
 
 <h2 id="huong-dan" style="text-align:center">Hướng dẫn cài đặt</h2>
 <p style="text-align:center">Chọn phần bạn muốn cài. Nên cài ứng dụng trước, widget sau.</p>
@@ -130,10 +138,12 @@ footer{background:#0A3576;color:#fff;text-align:center;padding:28px 18px;font-si
 </main><footer><b>Trường Đại học Sư phạm, Đại học Huế</b><br>34 Lê Lợi, P. Thuận Hoá, TP Huế<br>Điện thoại liên hệ: <a href="tel:+842343824243">02343.824243</a><br>Trang web: <a href="https://dhsphue.edu.vn">https://dhsphue.edu.vn</a><p class="bll">Ứng dụng do Ban liên lạc CSV Trường Đại học Sư phạm, Đại học Huế thực hiện.</p></footer>
 <script>
 const D=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,TET=D(2027,2,6),HET=D(2027,2,9),LE=D(2027,4,17),P={"Mv":[65.7,24.39,28.49],"Mv7":[67.44,9.76,30.23],"Mt0":[58.72,35.37,40.7],"Mt1":[58.72,35.37,40.7],"Mt2":[58.72,35.37,40.7],"Mt3":[58.72,35.37,40.7],"Mle":[58.14,18.29,39.53],"Mna":[58.14,18.29,39.53]};
-let cu;function ve(){const n=Math.floor((Date.now()+252e5)/864e5);if(n===cu)return;cu=n;const x=document.getElementById("x"),t=TET-n,l=LE-n,xuan=n<HET;
-const k=xuan?(t>1?"Mv":"Mt"+(1-t)):l>0?"Mv7":l===0?"Mle":"Mna",so=k==="Mv"?t:k==="Mv7"?l:null;
+let cu;function wg(id,t,l){const x=document.getElementById(id),xuan=t>-3,k=xuan?(t>1?"Mv":"Mt"+(1-t)):l>0?"Mv7":l===0?"Mle":"Mna",so=k==="Mv"?t:k==="Mv7"?l:null;
 const mo={Mv:t+" ngày đến Tết Đinh Mùi",Mv7:l+" ngày đến lễ kỷ niệm 70 năm",Mt0:"29 Tết, đêm giao thừa",Mt1:"Mồng 1 Tết, An khang - Thịnh vượng",Mt2:"Mồng 2 Tết, Vạn sự như ý",Mt3:"Mồng 3 Tết, Sức khoẻ - Bình an",Mle:"70 năm một mái trường. Lễ kỷ niệm, 9 giờ",Mna:"1957 - 2027, Tự hào 70 năm"}[k];
-x.innerHTML='<img class="nen" src="anh/w/'+(xuan?"M0":"M1")+'.webp" alt="'+mo+'"><img src="anh/w/'+k+'.webp" alt="" style="left:'+P[k][0]+"%;top:"+P[k][1]+"%;width:"+P[k][2]+'%">'+(so===null?"":'<b aria-hidden="true" class="'+(xuan?"":"y")+'" style="left:'+(xuan?79.94:82.56)+"%;top:"+(xuan?50:37.5)+'%">'+so+"</b>")}
+x.innerHTML='<img class="nen" src="anh/w/'+(xuan?"M0":"M1")+'.webp" alt="'+mo+'"><img src="anh/w/'+k+'.webp" alt="" style="left:'+P[k][0]+"%;top:"+P[k][1]+"%;width:"+P[k][2]+'%">'+(so===null?"":'<b aria-hidden="true" class="'+(xuan?"":"y")+(so>99?" r3":"")+'" style="left:'+(xuan?79.94:82.56)+"%;top:"+(xuan?50:37.5)+'%">'+so+"</b>")}
+function ve(){const n=Math.floor((Date.now()+252e5)/864e5);if(n===cu)return;cu=n;const t=TET-n,l=LE-n;wg("x",t,l);
+document.getElementById("wt1").textContent=t>-3?"Đếm ngược Xuân Đinh Mùi":l>0?"Đếm ngược lễ 70 năm":"70 năm một mái trường";
+document.getElementById("w70").hidden=t<=-3;document.getElementById("wle").hidden=l<=0;if(t>-3)wg("x7",-9,l);if(l>0)wg("xle",-9,0)}
 ve();setInterval(ve,6e4);
 // Hình giới thiệu: hai màn đếm ngược hiện số thật
 const VT={"dem0":[[50,51.52,24.62],[30,69.65,7.18],[50,69.65,7.18],[70,69.65,7.18]],"dem1":[[50,49.86,22.56],[27.95,66.1,7.18],[50,66.1,7.18],[72.05,66.1,7.18]]},G=(k,a)=>'<img src="anh/gt/'+k+'.webp" width="520" height="1125" alt="'+a+'">',DEM=k=>G(k,k==="dem0"?"Màn hình đếm ngược đến Tết Đinh Mùi":"Màn hình đếm ngược đến lễ 70 năm")+'<div class="so1'+(k==="dem1"?" y":"")+'" aria-hidden="true">'+VT[k].map(v=>'<b style="left:'+v[0]+"%;top:"+v[1]+"%;font-size:"+v[2]+'cqw"></b>').join("")+"</div>";
