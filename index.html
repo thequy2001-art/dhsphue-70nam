@@ -95,7 +95,7 @@ footer{background:#0A3576;color:#fff;text-align:center;padding:28px 18px;font-si
 
 </div>
 <h2>Nếu gặp trục trặc</h2>
-<details><summary>Ứng dụng mở trong Chrome, không trọn màn hình</summary><p>Xoá biểu tượng ĐHSP Huế 70, rồi cài lại bằng <b>Safari</b> theo <a href="#cai-app">phần 1</a>. Ở <a href="#a4">bước 4</a>, nhớ bật <b>Mở dưới dạng ứng dụng web</b>. Khi chạm vào widget, ứng dụng luôn mở trong trình duyệt mặc định của máy.</p></details>
+<details><summary>Ứng dụng mở trong Chrome, không trọn màn hình</summary><p>Xoá biểu tượng ĐHSP Huế 70, rồi cài lại bằng <b>Safari</b> theo <a href="#cai-app">phần 1</a>. Ở <a href="#a4">bước 4</a>, nhớ bật <b>Mở dưới dạng ứng dụng web</b>. Nếu chạm vào widget mà mở Chrome, máy đang dùng widget bản cũ, hãy <a href="#c2">cập nhật widget</a>.</p></details>
 <details><summary>Widget để trống hoặc hiện chữ "Select script"</summary><p>Nhấn giữ widget, chọn <b>Sửa tiện ích</b>, ở dòng <b>Script</b> chọn <b>Xuan2027-70nam</b>.</p></details>
 <details><summary>Hình bị vỡ hoặc bị cắt</summary><p>Máy đang dùng bản cũ. Cập nhật theo mục ngay dưới đây.</p></details>
 <details><summary>Trong Scriptable có nhiều bản cùng tên</summary><p>Mỗi lần tải lại, Scriptable thêm một bản có số ở cuối. Làm theo mục ngay dưới đây để giữ lại một bản mới nhất.</p></details>
@@ -130,7 +130,7 @@ const b=document.querySelectorAll(".so1 b");if(!b.length)return;const s=Math.max
 gt();setInterval(gt,1e3);
 // Mỗi lần chỉ hiện một phần hướng dẫn; link #cai, #cai-app, #w3... mở đúng phần chứa nó
 const PH=[...document.querySelectorAll(".phan")];
-function moPhan(cuon){let e=null;try{e=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}const p=e&&e.closest(".phan");if(p||cuon===0){const c=p||PH[0];PH.forEach(x=>x.hidden=x!==c);document.querySelectorAll(".chon a").forEach(a=>a.getAttribute("href")==="#"+c.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}if(p)requestAnimationFrame(()=>e.scrollIntoView({behavior:"instant",block:"start"}))}
+function moPhan(cuon){let e=null;try{e=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}const p=e&&e.closest(".phan");if(p||cuon===0){const c=p||PH[0];PH.forEach(x=>x.hidden=x!==c);document.querySelectorAll(".chon a").forEach(a=>a.getAttribute("href")==="#"+c.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}if(p)requestAnimationFrame(()=>e.scrollIntoView({behavior:"instant",block:"start"}));else if(e){const d=e.closest("details");if(d)d.open=true}}
 moPhan(0);addEventListener("hashchange",()=>moPhan(1));document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)moPhan(1)});
 document.getElementById("cheplink").onclick=async e=>{const b=e.currentTarget,l=new URL("app/",location.href.split("#")[0]).href;try{await navigator.clipboard.writeText(l);b.textContent="Đã chép, hãy dán vào Safari"}catch{b.textContent=l}};
 const url=new URL("widget/Xuan2027-70nam.js",location.href.split("#")[0]).href;

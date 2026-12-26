@@ -3,7 +3,7 @@
 const TET = [2027, 2, 6]
 const HET_TET = [2027, 2, 9]
 const LE = [2027, 4, 17]
-const LIEN_KET = "https://thequy2001-art.github.io/dhsphue-70nam/app/" // mở khi chạm vào widget
+const LIEN_KET = "https://thequy2001-art.github.io/dhsphue-70nam/app/" // ứng dụng mở khi chạm vào widget
 
 
 // Hình ảnh (không sửa)
@@ -59,7 +59,9 @@ function taoWidget(co, ngay) {
   const w = new ListWidget()
   w.setPadding(0, 0, 0, 0)
   w.backgroundImage = ve(co, ngay)
-  w.url = LIEN_KET
+  // Chạm vào widget thì chạy lại script này để mở ứng dụng, không qua trình duyệt
+  const u = URLScheme.forRunningScript()
+  w.url = u + (u.includes("?") ? "&" : "?") + "mo=1"
   // Giãn nội dung hết khung để ảnh nền phủ kín widget
   const hang = w.addStack()
   hang.addSpacer()
@@ -69,9 +71,33 @@ function taoWidget(co, ngay) {
   return w
 }
 
+// Mở ứng dụng trọn màn hình ngay trong Scriptable
+async function moUngDung() {
+  // Mã ngẫu nhiên của máy, để mỗi máy chỉ được tính một lần
+  if (!Keychain.contains("dhsphue70")) Keychain.set("dhsphue70", UUID.string().replace(/-/g, "").toLowerCase())
+  const v = new WebView()
+  v.shouldAllowRequest = r => {
+    if (!r.url.startsWith("https://zalo.me/")) return true
+    Safari.open(r.url)
+    return false
+  }
+  try {
+    await v.loadURL(LIEN_KET + "?tu=widget&ma=" + Keychain.get("dhsphue70"))
+  } catch (e) {
+    const h = new Alert()
+    h.title = "Chưa mở được ứng dụng"
+    h.message = "Hãy kiểm tra mạng rồi chạm lại."
+    h.addAction("Được")
+    return h.presentAlert()
+  }
+  await v.present(true)
+}
+
 if (config.runsInWidget) {
   const co = { small: "S", medium: "M", large: "L", extraLargePortrait: "T" }[config.widgetFamily] || "M"
   Script.setWidget(taoWidget(co, homNay()))
+} else if (args.queryParameters.mo) {
+  await moUngDung()
 } else {
   const h = new Alert()
   h.title = "Xuân 2027 và 70 năm"
