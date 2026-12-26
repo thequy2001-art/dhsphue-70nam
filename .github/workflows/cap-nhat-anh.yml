@@ -1,7 +1,7 @@
 name: Cập nhật danh sách ảnh từ Google Drive
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
   push:
     paths: [cong-cu/lay-anh.mjs, .github/workflows/cap-nhat-anh.yml]

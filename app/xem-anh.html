@@ -23,7 +23,7 @@ footer{flex:none;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);
 <main class="phim"><button class="mt" id="t" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dai" id="dai" tabindex="0" role="group" aria-label="Cuộn phim ảnh Trường"><p class="tb">Đang mở ảnh...</p></div><button class="mt" id="s" type="button" aria-label="Ảnh sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></main>
 <div class="ch" aria-live="polite"><b id="ten"></b><span id="so"></span></div><div class="nho" id="nho"></div><footer>Photo by Trương Za Za</footer>
 <script>
-// Ảnh nằm trong thư mục Google Drive. Danh sách anh-truong.json được cong-cu/lay-anh.mjs cập nhật mỗi giờ
+// Ảnh nằm trong thư mục Google Drive. Danh sách anh-truong.json được cong-cu/lay-anh.mjs cập nhật mỗi 10 phút
 const KHO="https://raw.githubusercontent.com/thequy2001-art/dhsphue-70nam/main/app/anh-truong.json";
 const $=i=>document.getElementById(i),dai=$("dai"),nho=$("nho");
 if(navigator.standalone===true)document.documentElement.classList.add("dung");$("ve").href="./"+location.search;
@@ -45,5 +45,5 @@ new ResizeObserver(()=>{const p=dai.parentNode;dai.style.setProperty("--r",Math.
 function dung(l){ds=[...l.filter(x=>!x.video),...l.filter(x=>x.video)].map(x=>({...x,hien:ten(x.ten)}));if(!ds.length){dai.innerHTML='<p class="tb">Chưa có ảnh nào. Bạn quay lại sau nhé.</p>';return}
 dai.replaceChildren(...ds.map(()=>{const o=document.createElement("div"),k=document.createElement("div");o.className="o";k.className="k";o.append(k);return o}));
 nho.replaceChildren(...ds.map((x,i)=>{const b=document.createElement("button"),a=anh(x,160);b.type="button";b.setAttribute("aria-label",(x.video?"Video ":"Ảnh ")+(i+1));a.alt="";b.append(a);b.onclick=()=>den(i,Math.abs(i-nay)<4);return b}));chon(0)}
-(async()=>{for(const u of[KHO,"anh-truong.json"])try{const r=await fetch(u);if(r.ok)return dung(await r.json())}catch{}dai.innerHTML='<p class="tb">Chưa mở được ảnh. Hãy kiểm tra mạng rồi thử lại.</p>'})();
+(async()=>{for(const u of[KHO,"anh-truong.json"])try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return dung(await r.json())}catch{}dai.innerHTML='<p class="tb">Chưa mở được ảnh. Hãy kiểm tra mạng rồi thử lại.</p>'})();
 </script></body></html>
