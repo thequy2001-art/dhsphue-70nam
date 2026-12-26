@@ -95,7 +95,9 @@ async function moUngDung() {
 
 if (config.runsInWidget) {
   const co = { small: "S", medium: "M", large: "L", extraLargePortrait: "T" }[config.widgetFamily] || "M"
-  Script.setWidget(taoWidget(co, homNay()))
+  // Để thử: gõ ngày/tháng, ví dụ 17/4, vào dòng Parameter của widget. Bỏ trống là chạy bình thường
+  const m = String(args.widgetParameter || "").trim().match(/^(\d{1,2})\/(\d{1,2})$/)
+  Script.setWidget(taoWidget(co, m ? so([+m[2] == 12 ? 2026 : 2027, +m[2], +m[1]]) : homNay()))
 } else if (args.queryParameters.mo) {
   await moUngDung()
 } else {
