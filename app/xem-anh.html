@@ -15,9 +15,9 @@ h1{font:700 20px/1.25 Play,Georgia,serif}
 .k{position:relative;height:var(--c);overflow:hidden;border-radius:5px;background:#0c0a08}.k img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.k .mo{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.15)}.k iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .k button{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border:0;border-radius:50%;background:#FFD02E;color:#0A2F6B;cursor:pointer;display:grid;place-items:center}.k button svg{width:34px;fill:currentColor}
 .mt{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#000a;color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}.mt svg{width:24px}#t{left:12px}#s{right:12px}.mt[disabled]{opacity:.25}@media(hover:none){.mt{display:none}}
-.ch{flex:none;text-align:center;padding:4px 18px 8px;min-height:54px}.ch b{display:block;font-size:17px;text-wrap:balance}.ch span{color:#CDBFA6;font-variant-numeric:tabular-nums}
+.ch{flex:none;text-align:center;padding:4px 18px 8px;height:84px;display:flex;flex-direction:column;justify-content:center}.ch b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:17px;line-height:24px;text-wrap:balance}.ch span{color:#CDBFA6;font-variant-numeric:tabular-nums}
 .nho{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#26211A;padding:15px 10px;position:relative}.nho::-webkit-scrollbar{display:none}.nho button{flex:none;width:58px;height:58px;padding:0;border:0;border-radius:4px;overflow:hidden;opacity:.5;cursor:pointer;background:#0c0a08}.nho button[aria-current]{opacity:1;box-shadow:0 0 0 3px #FFD02E}.nho img{width:100%;height:100%;object-fit:cover;display:block}
-footer{flex:none;min-height:46px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;color:#CDBFA6;letter-spacing:.02em}.tb{margin:auto;padding:30px;text-align:center}
+footer{flex:none;height:calc(env(safe-area-inset-bottom,0px) + 46px);overflow:hidden;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;color:#CDBFA6;letter-spacing:.02em}.tb{margin:auto;padding:30px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body><header><a class="ve" id="ve" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Quay lại</a><h1>Ảnh Trường xưa và nay</h1></header>
 <main class="phim"><button class="mt" id="t" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dai" id="dai" tabindex="0" role="group" aria-label="Cuộn phim ảnh Trường"><p class="tb">Đang mở ảnh...</p></div><button class="mt" id="s" type="button" aria-label="Ảnh sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></main>
@@ -44,14 +44,18 @@ const den=(n,em)=>dai.scrollTo({left:n*dai.children[0].offsetWidth,behavior:em?"
 dai.addEventListener("scroll",()=>{if(ds.length)chon(Math.max(0,Math.min(ds.length-1,Math.round(dai.scrollLeft/dai.children[0].offsetWidth))))},{passive:true});
 $("t").onclick=()=>den(nay-1,1);$("s").onclick=()=>den(nay+1,1);addEventListener("keydown",e=>{if(e.key==="ArrowLeft"&&nay>0){e.preventDefault();den(nay-1,1)}if(e.key==="ArrowRight"&&nay<ds.length-1){e.preventDefault();den(nay+1,1)}});
 // Khung hình lấy theo chỗ trống giữa tiêu đề và dải ảnh nhỏ
-new ResizeObserver(()=>{const p=dai.parentNode;dai.style.setProperty("--r",Math.floor(Math.max(150,Math.min(p.clientWidth-34,(p.clientHeight-84)/1.18,640)))+"px");if(ds.length&&nay>=0)den(nay)}).observe(dai.parentNode);
-function dung(l){l=l.map(x=>({...x,hien:ten(x.ten),xua:laXua(x)}));l.sort(xep);const a=l.filter(x=>!x.video);ds=[...a.filter(x=>x.xua),...a.filter(x=>!x.xua),...l.filter(x=>x.video)];if(!ds.length){dai.innerHTML='<p class="tb">Chưa có ảnh nào. Bạn quay lại sau nhé.</p>';return}
-dai.replaceChildren(...ds.map(()=>{const o=document.createElement("div"),k=document.createElement("div");o.className="o";k.className="k";o.append(k);return o}));
-nho.replaceChildren(...ds.map((x,i)=>{const b=document.createElement("button"),a=anh(x,160);b.type="button";b.setAttribute("aria-label",(x.video?"Video ":"Ảnh ")+(i+1));a.alt="";b.append(a);b.onclick=()=>den(i,Math.abs(i-nay)<4);return b}));chon(0)}
+let rong=0;new ResizeObserver(()=>{const p=dai.parentNode,m=Math.floor(Math.max(150,Math.min(p.clientWidth-34,(p.clientHeight-84)/1.18,640)));if(m===rong)return;rong=m;dai.style.setProperty("--r",m+"px");if(ds.length&&nay>=0)den(nay)}).observe(dai.parentNode);
+function dung(l){const co=new Map(ds.map((x,i)=>[x.id,{nap:x.nap,o:dai.children[i],b:nho.children[i]}]));l=l.map(x=>({...x,hien:ten(x.ten),xua:laXua(x)}));l.sort(xep);const a=l.filter(x=>!x.video);ds=[...a.filter(x=>x.xua),...a.filter(x=>!x.xua),...l.filter(x=>x.video)];if(!ds.length){dai.innerHTML='<p class="tb">Chưa có ảnh nào. Bạn quay lại sau nhé.</p>';return}
+// Ảnh đã mở thì dùng lại, không tải và không chớp
+dai.replaceChildren(...ds.map(x=>{const c=co.get(x.id);if(c&&c.o){x.nap=c.nap;return c.o}const o=document.createElement("div"),k=document.createElement("div");o.className="o";k.className="k";o.append(k);return o}));
+nho.replaceChildren(...ds.map((x,i)=>{const c=co.get(x.id),b=c&&c.b||document.createElement("button"),a=b.firstChild||anh(x,160);b.type="button";b.setAttribute("aria-label",(x.video?"Video ":"Ảnh ")+(i+1));a.alt="";b.append(a);b.onclick=()=>den(i,Math.abs(i-nay)<4);return b}));if(!co.size)chon(0)}
+// Chờ người xem nhấc tay và dừng lướt gần 1 giây mới thay danh sách, để ảnh không nhảy giữa chừng
+let cham=0,cuoi=0;for(const[e,v]of[["touchstart",1],["touchend",0],["touchcancel",0]])addEventListener(e,()=>{cham=v;cuoi=Date.now()},{passive:true});dai.addEventListener("scroll",()=>{cuoi=Date.now()},{passive:true});
+const yen=async()=>{while(cham||Date.now()-cuoi<900)await new Promise(r=>setTimeout(r,150))};
 // Hiện ngay danh sách lưu sẵn, rồi hỏi Google Drive danh sách mới nhất; khác thì dựng lại, giữ ảnh đang xem
 const SONG="https://script.google.com/macros/s/AKfycbw4KzLS3JJQ18D1Tka0A2Kx2xceKgpR3RVwbneROUBoeFRysRhRMCeNchRNk_mPQqsyjw/exec?anh=1",khoa=l=>JSON.stringify(l.map(x=>[x.id,x.ten,x.nhom||""]).sort());
 (async()=>{let cu=null;const moi=fetch(SONG).then(r=>r.json()).then(k=>Array.isArray(k.anh)&&k.anh.length?k.anh:null).catch(()=>null);
 for(const u of[KHO,"anh-truong.json"])try{const r=await fetch(u,{cache:"no-store"});if(r.ok){cu=await r.json();dung(cu);break}}catch{}
-const m=await moi;if(m&&(!cu||khoa(m)!==khoa(cu))){const id=ds[nay]&&ds[nay].id,phat=dai.querySelector("iframe");if(!phat){nay=-1;dung(m);const n=ds.findIndex(x=>x.id===id);if(n>0){den(n);chon(n)}}}
+const m=await moi;if(m&&(!cu||khoa(m)!==khoa(cu))){if(cu)await yen();const id=ds[nay]&&ds[nay].id;if(!dai.querySelector("iframe")){nay=-1;dung(m);const n=Math.max(0,ds.findIndex(x=>x.id===id));if(ds.length){den(n);chon(n)}}}
 else if(!cu&&!m)dai.innerHTML='<p class="tb">Chưa mở được ảnh. Hãy kiểm tra mạng rồi thử lại.</p>'})();
 </script></body></html>
