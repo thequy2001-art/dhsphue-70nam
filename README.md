@@ -37,6 +37,10 @@ Trường Đại học Sư phạm, Đại học Huế
 
 ## Đổi ngày
 
+**Thêm màn hình mới cho widget, không ai phải cài lại:** đặt bốn ảnh `<tên>-S.jpg`, `-M.jpg`, `-L.jpg`, `-T.jpg` vào `widget/tu/`, rồi thêm một mục vào `man` trong `widget/lich.json`: `tu` (từ ngày), `den` (trước ngày), `anh` (tên ảnh), `mo` (link khi chạm, không bắt buộc), `dem` (đếm ngược, không bắt buộc). Đổi ảnh thì đặt tên mới. Xem thử trước bằng `widget/lich-thu.json`: gõ `thu` vào dòng Parameter của widget.
+
+**Đổi mã widget:** tăng `BAN_MA` trong mã và `ma` trong `widget/lich.json` cùng một số. Máy đã cài tự nhận khi người dùng chạm mở widget. Vì mã này chạy trên máy người dùng, tài khoản GitHub cần bật xác thực hai bước.
+
 Sửa `TET`, `HET_TET`, `LE` ở đầu `widget/Xuan2027-70nam.js`, làm tương tự trong tệp `.scriptable`, dòng `TET=...` ở cuối `index.html` và trong `app/index.html`.
 
 ## Bản quyền

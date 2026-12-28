@@ -4,8 +4,9 @@ const TET = [2027, 2, 6]
 const HET_TET = [2027, 2, 9]
 const LE = [2027, 4, 17]
 const LIEN_KET = "https://thequy2001-art.github.io/dhsphue-70nam/app/" // ứng dụng mở khi chạm vào widget
-const KHO = "https://thequy2001-art.github.io/dhsphue-70nam/widget/anh/" // ảnh nền, tải một lần rồi lưu trong máy
+const GOC = "https://thequy2001-art.github.io/dhsphue-70nam/widget/" // nơi widget đọc lịch màn hình, ảnh và bản mã mới
 const BAN = 2 // số bản của ảnh nền
+const BAN_MA = 3 // số bản của mã này. Đổi mã thì tăng số ở đây và ở "ma" trong lich.json
 
 
 // Hình ảnh (không sửa)
@@ -32,7 +33,8 @@ function noiLuu(k) {
   return [f, f.joinPath(d, k)]
 }
 async function taiVe(k) {
-  const q = new Request(KHO + k + (k.length > 2 ? ".png" : ".jpg") + "?v=" + BAN)
+  // Khoá "tu-..." là ảnh của màn hình thêm sau, nằm trong lich.json
+  const q = new Request(GOC + (k.startsWith("tu-") ? "tu/" + k.slice(3) + ".jpg" : "anh/" + k + (k.length > 2 ? ".png" : ".jpg") + "?v=" + BAN))
   q.timeoutInterval = 10
   const d = await q.load()
   if (q.response.statusCode != 200) throw new Error("Chưa tải được ảnh " + k)
@@ -41,22 +43,77 @@ async function taiVe(k) {
 // Lấy ảnh đã lưu, chưa có thì tải. Mất mạng thì bỏ qua, widget vẫn hiện số trên nền màu
 async function nap(ks) {
   for (const k of ks) {
+    let f, p
     try {
-      const [f, p] = noiLuu(k)
+      [f, p] = noiLuu(k)
       if (f.fileExists(p)) {
         nho[k] = Image.fromFile(p)
         if (nho[k]) continue
         f.remove(p)
       }
+    } catch (e) { console.warn(String(e)) }
+    try {
       const d = await taiVe(k)
       nho[k] = Image.fromData(d)
-      if (nho[k]) f.write(p, d)
+      if (nho[k] && p) f.write(p, d)
     } catch (e) { console.warn(String(e)) }
   }
 }
+// Lịch màn hình đọc từ trang của Trường, để thêm hay đổi màn hình mà không ai phải cài lại.
+// Mỗi mục: { tu, den: từ ngày đến trước ngày, anh: tên ảnh, mo: link khi chạm,
+//            dem: { den: ngày, kieu: "v" vàng hoặc "n" đỏ, S/M/L/T: [tâm x, tâm y, cỡ chữ] } }
+// Ngày nào không có mục thì dùng các màn hình có sẵn ở trên
+async function docLich(ten) {
+  let l = null, f, p
+  try { [f, p] = noiLuu(ten) } catch (e) { console.warn(String(e)) }
+  try {
+    const q = new Request(GOC + ten + "?t=" + Math.floor(Date.now() / 6e5))
+    q.timeoutInterval = 8
+    const t = await q.loadString()
+    if (q.response.statusCode == 200) { l = JSON.parse(t); if (!l || !Array.isArray(l.man)) l = null; else if (f) f.writeString(p, t) }
+  } catch (e) { console.warn(String(e)) }
+  try { if (!l && f && f.fileExists(p)) l = JSON.parse(f.readString(p)) } catch (e) { console.warn(String(e)) }
+  return l && Array.isArray(l.man) ? l : { man: [] }
+}
+const ngaySo = t => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ""); return m ? so([+m[1], +m[2], +m[3]]) : NaN }
+const dungMuc = x => x && /^[\w-]{1,40}$/.test(x.anh) && ngaySo(x.tu) < ngaySo(x.den)
+const manNgay = (l, ngay) => l.man.filter(x => dungMuc(x) && ngaySo(x.tu) <= ngay && ngay < ngaySo(x.den)).pop() || null
+const khoaTu = (x, co) => "tu-" + x.anh + "-" + co
+
+function veTu(co, x, ngay) {
+  const [W, H] = CO[co], T = NET[co], c = new DrawContext()
+  c.size = new Size(W * T, H * T); c.opaque = true; c.respectScreenScale = false
+  c.drawImageInRect(nho[khoaTu(x, co)], new Rect(0, 0, W * T, H * T))
+  const d = x.dem, n = d ? ngaySo(d.den) - ngay : 0
+  if (n > 0 && n < 1000 && Array.isArray(d[co]) && d[co].every(isFinite)) {
+    let [cx, cy, t] = d[co], b = d.kieu == "n" ? "n" : "v"
+    if (n > 99) t *= .8
+    const s = String(n), rong = [...s].reduce((a, z) => a + (A[b + z].w - 8) * t, 0)
+    let px = cx - rong / 2
+    for (const z of s) { c.drawImageInRect(anh(b + z), new Rect((px - 4 * t) * T, (cy - A[b + z].h * t / 2) * T, A[b + z].w * t * T, A[b + z].h * t * T)); px += (A[b + z].w - 8) * t }
+  }
+  return c.getImage()
+}
+
+// Có bản mã mới thì tự thay, chỉ làm khi người dùng chạm mở, không làm ngầm trong widget
+async function tuCapNhat(l) {
+  try {
+    if (!(l.ma > BAN_MA)) return
+    const q = new Request(GOC + "Xuan2027-70nam.js?v=" + l.ma)
+    q.timeoutInterval = 20
+    const t = await q.loadString()
+    if (q.response.statusCode != 200 || !t.includes("const BAN_MA = " + l.ma + " ") || !t.trim().endsWith("Script.complete()")) return
+    new (Object.getPrototypeOf(async function () {}).constructor)(t) // mã hỏng thì dừng ở đây, giữ bản cũ
+    const f = module.filename.includes("Mobile Documents") ? FileManager.iCloud() : FileManager.local()
+    f.writeString(module.filename, t)
+  } catch (e) { console.warn(String(e)) }
+}
+
 // Chạy trong ứng dụng thì tải sẵn đủ ảnh cho mọi cỡ, để widget không cần mạng
-async function taiSan() {
-  const thieu = ["S", "M", "L", "T"].flatMap(TEP).filter(k => { const [f, p] = noiLuu(k); return !f.fileExists(p) })
+async function taiSan(l) {
+  // Màn hình thêm sau thì tải trước 30 ngày
+  const sap = l.man.filter(x => dungMuc(x) && ngaySo(x.den) > homNay() && ngaySo(x.tu) < homNay() + 30)
+  const thieu = ["S", "M", "L", "T"].flatMap(co => TEP(co).concat(sap.map(x => khoaTu(x, co)))).filter(k => { const [f, p] = noiLuu(k); return !f.fileExists(p) })
   await Promise.all(thieu.map(async k => {
     try { const d = await taiVe(k); if (Image.fromData(d)) { const [f, p] = noiLuu(k); f.write(p, d) } } catch (e) { console.warn(String(e)) }
   }))
@@ -102,11 +159,14 @@ function ve(co, ngay) {
   return c.getImage()
 }
 
-async function taoWidget(co, ngay) {
-  await nap(canDung(co, ngay))
+async function taoWidget(co, ngay, tenLich) {
+  const man = manNgay(await docLich(tenLich), ngay)
+  if (man) await nap([khoaTu(man, co)])
+  const coTu = man && nho[khoaTu(man, co)]
+  if (!coTu) await nap(canDung(co, ngay))
   const w = new ListWidget()
   w.setPadding(0, 0, 0, 0)
-  w.backgroundImage = ve(co, ngay)
+  w.backgroundImage = coTu ? veTu(co, man, ngay) : ve(co, ngay)
   // Chạm vào widget thì chạy lại script này để mở ứng dụng, không qua trình duyệt
   const u = URLScheme.forRunningScript()
   w.url = u + (u.includes("?") ? "&" : "?") + "mo=1"
@@ -114,25 +174,27 @@ async function taoWidget(co, ngay) {
   const hang = w.addStack()
   hang.addSpacer()
   w.addSpacer()
-  // Cập nhật sau nửa đêm giờ Việt Nam
+  // Cập nhật sau nửa đêm giờ Việt Nam, và ít nhất 6 giờ một lần để nhận màn hình mới
   // Thiếu ảnh nền thì 15 phút sau thử tải lại
-  const du = canDung(co, ngay).every(k => nho[k])
-  w.refreshAfterDate = new Date(du ? (homNay() + 1) * 864e5 - 7 * 36e5 + 6e4 : Date.now() + 9e5)
+  const du = man ? coTu : canDung(co, ngay).every(k => nho[k])
+  w.refreshAfterDate = new Date(du ? Math.min((homNay() + 1) * 864e5 - 7 * 36e5 + 6e4, Date.now() + 216e5) : Date.now() + 9e5)
   return w
 }
 
 // Mở ứng dụng trọn màn hình ngay trong Scriptable
-async function moUngDung() {
+async function moUngDung(l) {
   // Mã ngẫu nhiên của máy, để mỗi máy chỉ được tính một lần
   if (!Keychain.contains("dhsphue70")) Keychain.set("dhsphue70", UUID.string().replace(/-/g, "").toLowerCase())
   const v = new WebView()
   v.shouldAllowRequest = r => {
-    if (!r.url.startsWith("https://zalo.me/")) return true
+    if (!/^(https:\/\/zalo\.me\/|tel:)/.test(r.url)) return true
     Safari.open(r.url)
     return false
   }
   try {
-    await v.loadURL(LIEN_KET + "?tu=widget&ma=" + Keychain.get("dhsphue70"))
+    // Mã máy chỉ gửi cho ứng dụng của mình, không gửi sang trang khác
+    const x = manNgay(l, homNay()), link = x && /^https:\/\//.test(x.mo || "") ? x.mo : LIEN_KET
+    await v.loadURL(link == LIEN_KET ? link + "?tu=widget&ma=" + Keychain.get("dhsphue70") : link)
   } catch (e) {
     const h = new Alert()
     h.title = "Chưa mở được ứng dụng"
@@ -146,10 +208,11 @@ async function moUngDung() {
 if (config.runsInWidget) {
   const co = { small: "S", medium: "M", large: "L", extraLargePortrait: "T" }[config.widgetFamily] || "M"
   // Để thử: gõ ngày/tháng, ví dụ 17/4, vào dòng Parameter của widget. Bỏ trống là chạy bình thường
-  const m = String(args.widgetParameter || "").trim().match(/^(\d{1,2})\/(\d{1,2})$/)
+  // Gõ "thu" để xem màn hình thử trong lich-thu.json, "thu 1/5" để thử màn hình đó vào ngày 1/5
+  const thu = String(args.widgetParameter || "").trim().toLowerCase(), m = thu.match(/^(?:thu\s+)?(\d{1,2})\/(\d{1,2})$/)
   const ngay = m ? so([+m[2] == 12 ? 2026 : 2027, +m[2], +m[1]]) : homNay()
   let w
-  try { w = await taoWidget(co, ngay) } catch (e) {
+  try { w = await taoWidget(co, ngay, thu.startsWith("thu") ? "lich-thu.json" : "lich.json") } catch (e) {
     // Có lỗi thì hiện chữ, không để widget trắng
     w = new ListWidget()
     w.backgroundColor = new Color("#0F5FB3")
@@ -159,9 +222,10 @@ if (config.runsInWidget) {
   }
   Script.setWidget(w)
 } else if (args.queryParameters.mo) {
-  const tai = taiSan()
-  await moUngDung()
+  const l = await docLich("lich.json"), tai = taiSan(l)
+  await moUngDung(l)
   await tai
+  await tuCapNhat(l)
 } else {
   const h = new Alert()
   h.title = "Xuân 2027 và 70 năm"
@@ -172,6 +236,8 @@ if (config.runsInWidget) {
   // Hiện thẳng ảnh, vì khung xem thử widget của Scriptable có thể bị cắt
   const xem = [["S", homNay()], ["M", homNay()], ["L", homNay()], ["T", homNay()], ["M", so(TET)], ["M", so(HET_TET)]][i]
   if (xem) { await nap(canDung(...xem)); await QuickLook.present(ve(...xem)) }
-  await taiSan()
+  const l = await docLich("lich.json")
+  await taiSan(l)
+  await tuCapNhat(l)
 }
 Script.complete()
